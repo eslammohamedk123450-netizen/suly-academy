@@ -2,7 +2,7 @@
     <div class="wrap">
       <div class="page-head">
         <h1>الاشتراكات</h1>
-        <p>الاشتراك بيفتح كل حصص المسار وتمارينه ومتابعة تقدّمك. الدفع تحويل يدوي، والإدارة بتفعّل حسابك بنفسها بعد التحويل.</p>
+        <p>الاشتراك بيفتح كل حصص المسار وتمارينه ومتابعة تقدّمك. الدفع تحويل فودافون كاش، والإدارة بتفعّل حسابك بعد مراجعة التحويل.</p>
       </div>
     </div>
   </section>
@@ -10,61 +10,72 @@
   <section style="padding-top:28px">
     <div class="wrap">
       <div class="plans">
-        <div class="plan">
-          <h3>شهري</h3>
-          <div class="dur">٣٠ يوم</div>
-          <div class="pr">السعر على واتساب<small>بنأكدلك السعر الحالي قبل أي تحويل</small></div>
-          <ul>
-            <li>كل حصص المسار المفتوحة</li>
-            <li>تمارين وتصحيح فوري</li>
-            <li>سولينا للتدريب على النطق</li>
-          </ul>
-          <a class="btn soft" href="/contact">اشترك</a>
-        </div>
-        <div class="plan hot">
-          <h3>٣ شهور</h3>
-          <div class="dur">٩٠ يوم</div>
-          <div class="pr">السعر على واتساب<small>بنأكدلك السعر الحالي قبل أي تحويل</small></div>
-          <ul>
-            <li>كل حصص المسار المفتوحة</li>
-            <li>تمارين وتصحيح فوري</li>
-            <li>سولينا للتدريب على النطق</li>
-            <li>متابعة تقدّمك ونقاطك كل أسبوع</li>
-          </ul>
-          <a class="btn" href="/contact">اشترك</a>
-        </div>
-        <div class="plan">
-          <h3>٦ شهور</h3>
-          <div class="dur">١٨٠ يوم</div>
-          <div class="pr">السعر على واتساب<small>بنأكدلك السعر الحالي قبل أي تحويل</small></div>
-          <ul>
-            <li>كل حصص المسار المفتوحة</li>
-            <li>تمارين وتصحيح فوري</li>
-            <li>سولينا للتدريب على النطق</li>
-            <li>متابعة تقدّمك ونقاطك كل أسبوع</li>
-          </ul>
-          <a class="btn soft" href="/contact">اشترك</a>
-        </div>
+{{PLAN_CARDS}}
       </div>
 
       <div class="howto">
         <div class="step">
           <b>١</b>
-          <h4>كلّمنا على واتساب</h4>
-          <p>قولنا الباقة اللي عايزها، وهنأكدلك السعر المتاح دلوقتي.</p>
+          <h4>اختار الباقة</h4>
+          <p>اضغط «اشترك» وهتلاقي المبلغ ورقم فودافون كاش اللي بتحوّل عليه.</p>
         </div>
         <div class="step">
           <b>٢</b>
           <h4>حوّل المبلغ</h4>
-          <p>بنبعتلك رقم التحويل. مفيش بوابة دفع على الموقع، ومفيش بيانات كارت بتتاخد هنا.</p>
+          <p>حوّل من تطبيق فودافون كاش على الرقم اللي ظهرلك، وخد رقم العملية.</p>
         </div>
         <div class="step">
           <b>٣</b>
-          <h4>بنفعّل حسابك</h4>
-          <p>بنفعّل الاشتراك على حسابك، وتفتح الحصص من <a href="/learn">مساري</a> على طول.</p>
+          <h4>قدّم الطلب</h4>
+          <p>اكتب اسمك ورقمك ورقم العملية، والإدارة بتراجع التحويل وتفعّل حسابك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="plansData">{{PLANS_JSON}}</script>
+
+  <div class="order-modal" id="orderModal" hidden>
+    <div class="om-backdrop" data-om-close></div>
+    <div class="om-card" role="dialog" aria-modal="true" aria-labelledby="omTitle">
+      <button class="om-x" type="button" aria-label="إغلاق" data-om-close>&times;</button>
+
+      <div class="om-step" data-step="1">
+        <h2 id="omTitle">تفاصيل الدفع</h2>
+        <dl class="om-kv">
+          <div><dt>الباقة</dt><dd data-om-plan>—</dd></div>
+          <div><dt>المدة</dt><dd data-om-days>—</dd></div>
+          <div><dt>المبلغ</dt><dd data-om-amount>—</dd></div>
+          <div><dt>فودافون كاش</dt><dd dir="ltr" data-om-number>—</dd></div>
+        </dl>
+        <p class="om-note">حوّل المبلغ على الرقم اللي فوق من تطبيق فودافون كاش، وبعد التحويل كمّل الطلب واكتب رقم العملية.</p>
+        <div class="om-actions">
+          <button class="btn primary" type="button" data-om-next>حوّلت المبلغ — كمّل الطلب</button>
+          <button class="btn ghost" type="button" data-om-close>إلغاء</button>
         </div>
       </div>
 
-      <p class="auth-note" style="margin-top:22px">الأسعار بتتحدّث كل فترة، فبنأكدها لك على واتساب قبل التحويل. <a href="https://wa.me/201093629700" target="_blank" rel="noopener">افتح واتساب</a></p>
+      <form class="om-step" data-step="2" id="orderForm" novalidate hidden>
+        <h2>بيانات الطلب</h2>
+        <label class="field"><span>الاسم</span><input type="text" name="name" autocomplete="name" required maxlength="60"></label>
+        <label class="field"><span>رقم الموبايل</span><input type="tel" name="phone" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></label>
+        <label class="field"><span>رقم عملية التحويل <em style="font-weight:600;opacity:.7">(اختياري)</em></span><input type="text" name="ref" dir="ltr" maxlength="40" inputmode="numeric"></label>
+        <div class="form-msg" data-om-msg role="status" aria-live="polite"></div>
+        <div class="om-actions">
+          <button class="btn primary" type="submit">قدّم الطلب</button>
+          <button class="btn ghost" type="button" data-om-back>رجوع</button>
+        </div>
+      </form>
+
+      <div class="om-step" data-step="3" hidden>
+        <div class="om-ok" aria-hidden="true">✓</div>
+        <h2>طلبك وصل</h2>
+        <p class="om-note">هنراجع التحويل ونفعّل حسابك. التفعيل بيحصل بعد مراجعة رقم العملية، وهتلاقي الاشتراك ظاهر في <a href="/account">حسابك</a> أول ما يتفعّل.</p>
+        <p class="om-note">رقم طلبك: <b dir="ltr" data-om-id>—</b></p>
+        <div class="om-actions">
+          <a class="btn primary" href="/account">حسابي</a>
+          <button class="btn ghost" type="button" data-om-close>تمام</button>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>

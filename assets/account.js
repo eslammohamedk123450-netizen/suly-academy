@@ -53,10 +53,19 @@
       '</div>' +
       (user.role === 'admin'
         ? '<div class="auth-card admin-stats" id="adminStats" style="max-width:none;width:100%;margin-top:22px;box-sizing:border-box">' +
-            '<h2>لوحة الإدارة</h2>' +
-            '<p class="auth-sub">أرقام حقيقية من قاعدة البيانات، بتتحدّث مع كل تحميل للصفحة.</p>' +
-            '<div class="stats-grid" data-stats><p class="auth-sub">بنحسب…</p></div>' +
-            '<p class="auth-note"><a href="/admin">إدارة المستخدمين والاشتراكات</a></p>' +
+            '<div class="adm-tabs" role="tablist">' +
+              '<button class="adm-tab on" type="button" role="tab" data-tab="stats">الأرقام</button>' +
+              '<button class="adm-tab" type="button" role="tab" data-tab="orders">الطلبات <span class="adm-badge" data-orders-count hidden></span></button>' +
+            '</div>' +
+            '<div data-panel="stats">' +
+              '<p class="auth-sub">أرقام حقيقية من قاعدة البيانات، بتتحدّث مع كل تحميل للصفحة.</p>' +
+              '<div class="stats-grid" data-stats><p class="auth-sub">بنحسب…</p></div>' +
+              '<p class="auth-note"><a href="/admin">إدارة المستخدمين والاشتراكات</a></p>' +
+            '</div>' +
+            '<div data-panel="orders" hidden>' +
+              '<p class="auth-sub">كل طلبات الاشتراك. راجع التحويل وبعدها فعّل الحساب.</p>' +
+              '<div class="orders-wrap" data-orders><p class="auth-sub">بنحمّل الطلبات…</p></div>' +
+            '</div>' +
           '</div>'
         : '');
 
@@ -66,7 +75,7 @@
       api('/api/auth/logout', {}).then(function () { location.href = '/'; });
     });
 
-    if (user.role === 'admin') loadStats();
+    if (user.role === 'admin') { loadStats(); wireTabs(); loadOrders(); }
 
     var form = root.querySelector('#pwForm');
     if (form) form.addEventListener('submit', function (e) {
@@ -85,6 +94,84 @@
           m.className = 'form-msg err';
         }
       });
+    });
+  }
+
+  function wireTabs() {
+    var tabs = root.querySelectorAll('.adm-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () {
+        var name = this.getAttribute('data-tab');
+        var all = root.querySelectorAll('.adm-tab');
+        for (var j = 0; j < all.length; j++) all[j].classList.toggle('on', all[j] === this);
+        var panels = root.querySelectorAll('[data-panel]');
+        for (var k = 0; k < panels.length; k++) panels[k].hidden = panels[k].getAttribute('data-panel') !== name;
+      });
+    }
+  }
+
+  function orderDate(v) {
+    if (!v) return '—';
+    try { return new Date(v).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return String(v).slice(0, 16).replace('T', ' '); }
+  }
+
+  function loadOrders() {
+    var box = root.querySelector('[data-orders]');
+    if (!box) return;
+    api('/api/admin/orders').then(function (r) {
+      if (r.status !== 200 || !r.data || !r.data.orders) {
+        box.innerHTML = '<p class="auth-sub">مش قادر أجيب الطلبات دلوقتي.</p>';
+        return;
+      }
+      var rows = r.data.orders;
+      var badge = root.querySelector('[data-orders-count]');
+      if (badge) {
+        var pend = r.data.counts ? r.data.counts.pending : rows.filter(function (o) { return o.status === 'pending'; }).length;
+        badge.textContent = pend;
+        badge.hidden = !pend;
+      }
+      if (!rows.length) { box.innerHTML = '<p class="auth-sub">مفيش طلبات لسه.</p>'; return; }
+      var html = '<table class="orders"><thead><tr>' +
+        '<th>الاسم</th><th>الموبايل</th><th>الباقة</th><th>المبلغ</th><th>رقم العملية</th><th>التاريخ</th><th>الحالة</th><th></th>' +
+        '</tr></thead><tbody>';
+      rows.forEach(function (o) {
+        var st = o.status === 'activated'
+          ? '<span class="pill on">متفعّل</span>'
+          : o.status === 'rejected' ? '<span class="pill off">مرفوض</span>' : '<span class="pill wait">قيد المراجعة</span>';
+        html += '<tr>' +
+          '<td>' + esc(o.name) + '</td>' +
+          '<td dir="ltr">' + esc(o.phone) + '</td>' +
+          '<td>' + esc(o.plan_name) + '<br><small>' + esc(String(o.days)) + ' يوم</small></td>' +
+          '<td>' + esc(String(o.amount)) + ' ج</td>' +
+          '<td dir="ltr">' + esc(o.transfer_ref || '—') + '</td>' +
+          '<td>' + esc(orderDate(o.created_at)) + '</td>' +
+          '<td>' + st + '</td>' +
+          '<td>' + (o.status === 'activated' ? '' : '<button class="btn primary btn-sm" type="button" data-activate="' + esc(o.id) + '">فعّل الحساب</button>') + '</td>' +
+          '</tr>';
+      });
+      html += '</tbody></table>';
+      box.innerHTML = html;
+      var btns = box.querySelectorAll('[data-activate]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener('click', function () { activate(this); });
+      }
+    });
+  }
+
+  function activate(btn) {
+    var id = btn.getAttribute('data-activate');
+    if (!id) return;
+    if (!window.confirm('تفعيل الاشتراك للعميل ده؟')) return;
+    btn.disabled = true;
+    btn.textContent = 'بنفعّل…';
+    api('/api/admin/orders/activate', { id: id }).then(function (r) {
+      if (r.status === 200) {
+        loadOrders(); loadStats();
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'فعّل الحساب';
+        window.alert((r.data && r.data.error) || 'حصلت مشكلة');
+      }
     });
   }
 

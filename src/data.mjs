@@ -16,7 +16,7 @@ export const site = {
   email: 'info@suly.cloud',
   url: 'https://midad.academy.suly.cloud',
   // بيتغيّر مع كل نشر عشان الكاش
-  version: '20261224v',
+  version: '20261224x',
   // القائمة الرئيسية: الترتيب هنا هو الترتيب في الهيدر والفوتر
   nav: [
     { path: '/tracks', label: 'المسارات' },
@@ -36,6 +36,29 @@ const soon = (o) => ({ placeholder: true, minutes: 20, ...o });
 //  المسار فيه مستويات، والمستوى فيه مستويات فرعية (A1.1 / A1.2)،
 //  والدروس جوه المستويات الفرعية.
 // ============================================================
+// ============================================================
+//  الاشتراكات والدفع — كل الأرقام في المكان ده بس
+//  ⚠️ الأسعار دي مؤقتة: غيّرها من هنا (سطر واحد لكل باقة)
+//  ⚠️ رقم فودافون كاش كمان من هنا
+// ============================================================
+export const pay = {
+  method: 'vodafone_cash',
+  methodLabel: 'فودافون كاش',
+  // ⚠️ غيّر الرقم هنا لو رقم التحويل مختلف
+  vodafoneCash: '01093629700',
+  vodafoneCashDisplay: '0109 362 9700',
+  instructions: 'حوّل المبلغ على الرقم اللي فوق من فودافون كاش، وبعد التحويل كمّل الطلب واكتب رقم العملية.',
+};
+
+// ⚠️ الأسعار مؤقتة — عدّلها من هنا
+export const plans = [
+  { id: 'monthly', name: 'شهري', days: 30, amount: 250, hot: false },
+  { id: 'quarter', name: '٣ شهور', days: 90, amount: 650, hot: true },
+  { id: 'half', name: '٦ شهور', days: 180, amount: 1200, hot: false },
+];
+
+export const planById = (id) => plans.find((p) => p.id === id) || null;
+
 export const tracks = [
   {
     id: 'english',

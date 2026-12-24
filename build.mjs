@@ -5,12 +5,27 @@
 //  المحتوى كله في src/data.mjs
 // ============================================================
 import { readFileSync, writeFileSync } from 'node:fs';
-import { site, visibleTracks, visibleCourses, visibleInstructors, trackLessons, lessonIndex, curriculumIndex } from './src/data.mjs';
+import { site, pay, plans, visibleTracks, visibleCourses, visibleInstructors, trackLessons, lessonIndex, curriculumIndex } from './src/data.mjs';
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const V = site.version;
 
 // ---------- أجزاء مشتركة ----------
+const money = (n) => Number(n).toLocaleString('en-US');
+
+const planCard = (p) => `        <div class="plan${p.hot ? ' hot' : ''}">
+          <h3>${p.name}</h3>
+          <div class="dur">${p.days} يوم</div>
+          <div class="pr">${money(p.amount)} جنيه<small>تحويل ${pay.methodLabel} — الإدارة بتفعّل حسابك بعد المراجعة</small></div>
+          <ul>
+            <li>كل حصص المسار المفتوحة</li>
+            <li>تمارين وتصحيح فوري</li>
+            <li>سولينا للتدريب على النطق</li>
+            <li>متابعة تقدّمك ونقاطك</li>
+          </ul>
+          <button class="btn${p.hot ? '' : ' soft'}" type="button" data-plan="${p.id}">اشترك</button>
+        </div>`;
+
 const navLinks = (current) =>
   site.nav
     .map((n) => {
@@ -237,7 +252,8 @@ ${trackCard(t)}
     title: 'الاشتراكات | مِداد أكاديمي',
     ogTitle: 'الاشتراكات | مِداد أكاديمي',
     description: 'باقات مِداد أكاديمي ومددها، والدفع تحويل يدوي والإدارة بتفعّل الحساب.',
-    tokens: () => ({}),
+    script: 'subscriptions.js',
+    tokens: () => ({ PLAN_CARDS: plans.map(planCard).join('\n'), PLANS_JSON: JSON.stringify({ plans, pay }) }),
   },
   {
     out: 'contact.html',
@@ -391,6 +407,8 @@ export const header = ${JSON.stringify(header('/lessons'))};
 export const footer = ${JSON.stringify(footer())};
 export const lessons = ${JSON.stringify(lessonsMap, null, 2)};
 export const curriculum = ${JSON.stringify(curriculumIndex(), null, 2)};
+export const plans = ${JSON.stringify(plans, null, 2)};
+export const pay = ${JSON.stringify(pay, null, 2)};
 `;
 writeFileSync(new URL('functions/_generated.js', import.meta.url), generated);
 console.log('✓ functions/_generated.js —', Object.keys(lessonsMap).length, 'lessons');
