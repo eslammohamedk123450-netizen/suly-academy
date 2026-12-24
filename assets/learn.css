@@ -255,3 +255,64 @@
 .pnode.locked .pnode-btn svg{width:22px;height:22px}
 .lock-ic{display:grid;place-items:center;color:var(--accent-dark)}
 .xp-chip svg{width:15px;height:15px}
+
+/* ============================================================
+   وضع الدرس — خطوة واحدة في الشاشة (نظام قريب من دولينجو)
+   ============================================================ */
+.flow{padding:16px 0 46px}
+.flow-bar{max-width:760px;margin:0 auto 14px;padding:0 16px;display:flex;align-items:center;gap:12px}
+.flow-x{flex:none;width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:#F1F3F9;color:#5B6478;text-decoration:none;font-size:15px;font-weight:800;line-height:1}
+.flow-x:hover{background:#E6EAF5;color:#1B2334}
+.flow-prog{flex:1;height:12px;border-radius:999px;background:#EAEEF7;overflow:hidden}
+.flow-fill{display:block;height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .28s ease}
+.flow-count{flex:none;font-size:13px;font-weight:800;color:#5B6478;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.flow-stage{max-width:760px;margin:0 auto;padding:0 16px}
+.flow-card{display:none;background:#fff;border:1px solid var(--card-border);border-radius:22px;padding:26px 26px 30px;box-shadow:0 22px 54px -44px rgba(20,30,60,.55)}
+.flow-card.is-on{display:block;animation:flowIn .2s ease both}
+@keyframes flowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.flow-card:focus{outline:none}
+.flow-kicker{display:inline-block;margin:0 0 10px;font-size:12.5px;font-weight:800;color:var(--accent);background:rgba(77,107,254,.10);border-radius:999px;padding:5px 12px}
+.flow-card h1{font-size:clamp(24px,3.2vw,32px);line-height:1.35;margin:0 0 6px;color:var(--ink)}
+.flow-en{margin:0 0 14px;font-size:15px;font-weight:700;color:#8A93A8;letter-spacing:.2px}
+.flow-lede{margin:0 0 18px;font-size:15.5px;line-height:1.9;color:var(--ink-2)}
+.flow-goals{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.flow-goals li{position:relative;padding:11px 14px 11px 40px;background:#F7F9FE;border:1px solid #E6ECFB;border-radius:12px;font-size:14.5px;font-weight:600;color:#26314A}
+.flow-goals li::before{content:"✓";position:absolute;inset-inline-start:14px;color:var(--accent);font-weight:900}
+.flow-meta{margin:0;font-size:13px;font-weight:700;color:#8A93A8}
+.flow-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.flow-h span{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(77,107,254,.12);color:var(--accent);font-size:13px;font-weight:900}
+.flow-h h2{margin:0;font-size:clamp(19px,2.4vw,23px);line-height:1.4;color:var(--ink)}
+.flow-ar{margin:0 0 16px;font-size:15.5px;line-height:2;color:var(--ink-2)}
+.flow-ar b{color:var(--ink)}
+.phrase-cards{display:grid;gap:10px;margin:0 0 14px}
+.phrase{background:#F7F9FE;border:1px solid #E6ECFB;border-radius:14px;padding:13px 16px}
+.phrase b{display:block;font-size:17px;font-weight:800;color:var(--ink);line-height:1.4;text-align:start}
+.phrase span{display:block;margin-top:4px;font-size:13.5px;color:#6B7488}
+.flow-tip{margin:0;padding:12px 15px;background:rgba(77,107,254,.07);border:1px solid rgba(77,107,254,.16);border-radius:14px;font-size:14px;line-height:1.85;color:#2B3550}
+.flow-tip b{color:var(--ink)}
+.flow-card .ls-table-wrap{margin:0 0 12px;overflow-x:auto;border:1px solid #E6ECFB;border-radius:14px}
+.flow-card .ls-table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+.flow-card .ls-table th{background:#F2F5FD;color:#4A5570;font-weight:800;padding:10px 12px;text-align:start;white-space:nowrap}
+.flow-card .ls-table td{padding:10px 12px;border-top:1px solid #EDF1FA;color:#26314A}
+.flow-card .ls-table td:first-child{font-weight:800}
+.flow-nav{max-width:760px;margin:16px auto 0;padding:0 16px;display:flex;gap:10px}
+.flow-nav[hidden]{display:none}
+.flow-nav .btn{flex:1;height:52px;font-size:16px;border-radius:14px}
+.flow-nav .btn[disabled]{opacity:.45;cursor:not-allowed}
+.flow-vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.flow-vocab .vocab-card{background:#F7F9FE;border:1px solid #E6ECFB;border-radius:14px;padding:12px 14px}
+.flow-vocab .vc-en{font-size:16px}
+@media (max-width:640px){
+  .flow{padding:10px 0 34px}
+  .flow-bar{padding:0 12px;gap:8px}
+  .flow-stage,.flow-nav{padding:0 12px}
+  .flow-card{padding:20px 18px 24px;border-radius:18px}
+  .flow-nav .btn{height:48px;font-size:15px}
+  .flow-vocab{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+
+.flow-nav .btn[hidden]{display:none}
+.flow-card h1:focus,.flow-card h2:focus{outline:none}
+.flow-h svg{width:16px;height:16px}
+
+.flow-card h1:focus-visible,.flow-card h2:focus-visible,.flow-card:focus-visible{outline:none}

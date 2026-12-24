@@ -35,8 +35,10 @@
 
   function fillAndShow(n) {
     modal.querySelector('[data-om-plan]').textContent = current.name;
-    modal.querySelector('[data-om-days]').textContent = current.days + ' يوم';
-    modal.querySelector('[data-om-amount]').textContent = Number(current.amount).toLocaleString('en-US') + ' جنيه';
+    modal.querySelector('[data-om-days]').textContent = String(current.days).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[Number(d)]; }) + ' يوم';
+    modal.querySelector('[data-om-amount]').textContent = current.amount
+      ? Number(current.amount).toLocaleString('en-US') + ' جنيه'
+      : 'على واتساب';
     modal.querySelector('[data-om-number]').textContent = pay.vodafoneCashDisplay || pay.vodafoneCash || '';
     show(n);
     var f = modal.querySelector('[data-step="1"]');
@@ -53,7 +55,34 @@
     if (e.target.closest('[data-om-close]')) { close(); return; }
     if (e.target.closest('[data-om-next]')) { show(2); var i = form && form.querySelector('input[name=name]'); if (i) i.focus(); return; }
     if (e.target.closest('[data-om-back]')) { show(1); return; }
+    var cp = e.target.closest('[data-copy-num]');
+    if (cp) {
+      var num = String(pay.vodafoneCash || '');
+      var done = function () {
+        var t = cp.querySelector('span') || cp;
+        var old = t.textContent;
+        t.textContent = 'اتنسخ ✓';
+        cp.classList.add('is-copied');
+        setTimeout(function () { t.textContent = old; cp.classList.remove('is-copied'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(done, function () { fallbackCopy(num); done(); });
+      } else { fallbackCopy(num); done(); }
+      return;
+    }
   });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
 
   if (!form) return;

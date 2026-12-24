@@ -16,7 +16,7 @@ export const site = {
   email: 'info@suly.cloud',
   url: 'https://midad.academy.suly.cloud',
   // بيتغيّر مع كل نشر عشان الكاش
-  version: '20261224x',
+  version: '20261225a',
   // القائمة الرئيسية: الترتيب هنا هو الترتيب في الهيدر والفوتر
   nav: [
     { path: '/tracks', label: 'المسارات' },
@@ -52,9 +52,12 @@ export const pay = {
 
 // ⚠️ الأسعار مؤقتة — عدّلها من هنا
 export const plans = [
-  { id: 'monthly', name: 'شهري', days: 30, amount: 250, hot: false },
-  { id: 'quarter', name: '٣ شهور', days: 90, amount: 650, hot: true },
-  { id: 'half', name: '٦ شهور', days: 180, amount: 1200, hot: false },
+  // ⚠️ الأسعار: مش محددة من سولي لسه.
+  // حط رقم في amount (مثال: 250) والسعر يظهر على طول في الكروت وفي الطلب.
+  // لو amount = null الموقع بيعرض «السعر على واتساب» من غير أي رقم مخترع.
+  { id: 'monthly', name: 'شهري', days: 30, amount: null },
+  { id: 'quarter', name: '٣ شهور', days: 90, amount: null },
+  { id: 'half', name: '٦ شهور', days: 180, amount: null },
 ];
 
 export const planById = (id) => plans.find((p) => p.id === id) || null;

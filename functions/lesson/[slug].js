@@ -31,6 +31,7 @@ ${footer}
 <script src="/assets/app.js?v=${V}" defer></script>
 <script src="/assets/auth.js?v=${V}" defer></script>
 <script src="/assets/lesson.js?v=${V}" defer></script>
+<script src="/assets/lesson-flow.js?v=${V}" defer></script>
 ${solinaCss ? `<script src="/solina/solina.js?v=${V}"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(window.SolinaVoice)SolinaVoice.autoMount();});</script>` : ''}
 <script src="/assets/learn.js?v=${V}" defer></script>
@@ -207,93 +208,124 @@ export async function onRequestGet({ env, data, params, request }) {
     })),
   });
 
-  const body = `<section class="lesson-page"><div class="wrap">
-        <p class="crumb"><a href="/lessons">الحصص</a> ← مسار ${lesson.trackShort} ← ${lesson.levelCode || ''}</p>
+  const flowSteps = [];
 
-        <div class="lesson-hero">
-          <div class="lh-main">
-            <span class="lesson-code">${lesson.code || lesson.levelCode || ''}</span>
-            <h1>${lesson.title}</h1>
-            <p class="lesson-en" dir="ltr">${lesson.titleEn || ''}</p>
-            <p class="lesson-sum">${lesson.summary || ''}</p>
-            <ul class="lesson-meta">
-              <li>${lesson.minutes || 20} دقيقة</li>
-              <li>${exercises.length} سؤال تمرين</li>
-              <li>اشتراكك شغّال لحد ${String(sub.ends_at).slice(0, 10)}</li>
-            </ul>
-            ${
-              (learn && learn.status === 'done') || (prog && prog.status === 'completed')
-                ? `<p class="done-badge">✓ خلّصت الدرس ده — ${learn?.best_score ?? prog?.score ?? 0}/${learn?.best_total ?? prog?.total ?? 0} · ${stars} من ٣ نجوم</p>`
-                : ''
-            }
-          </div>
+  flowSteps.push(`<article class="flow-card is-on" data-step>
+          <p class="flow-kicker">${lesson.code || lesson.levelCode || ''}</p>
+          <h1>${lesson.title}</h1>
+          <p class="flow-en" dir="ltr">${lesson.titleEn || ''}</p>
+          <p class="flow-lede">${lesson.summary || ''}</p>
           ${
             lesson.goals && lesson.goals.length
-              ? `<div class="lesson-goals">
-            <h2>هتطلع من الدرس عارف</h2>
-            <ul>${lesson.goals.map((g) => `<li>${g}</li>`).join('')}</ul>
-          </div>`
+              ? `<ul class="flow-goals">${lesson.goals.map((g) => `<li>${g}</li>`).join('')}</ul>`
               : ''
           }
-        </div>
+          <p class="flow-meta">${lesson.minutes || 20} دقيقة · ${(lesson.sections || []).length} أجزاء · ${
+            (lesson.vocab || []).length
+          } كلمة · ${exercises.length} تمرين</p>
+        </article>`);
 
-${videoHtml(video, lesson.video)}
+  if (video && (video.kind === 'file' || video.kind === 'embed')) {
+    flowSteps.push(`<article class="flow-card" data-step>
+          <div class="flow-h"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><h2>فيديو الشرح</h2></div>
+          ${videoHtml(video, lesson)}
+        </article>`);
+  }
 
-        <article class="lesson-body">
-${(lesson.sections || []).map(sectionHtml).join('\n')}
-        </article>
+  (lesson.sections || []).forEach((sec, i) => {
+    flowSteps.push(`<article class="flow-card" data-step>
+          <div class="flow-h"><span>${i + 1}</span><h2>${sec.h}</h2></div>
+          <p class="flow-ar">${sec.ar}</p>
+          ${
+            sec.en && sec.en.length
+              ? `<div class="phrase-cards">${sec.en
+                  .map((e) => `<div class="phrase"><b dir="ltr">${e.en}</b><span>${e.ar}</span></div>`)
+                  .join('')}</div>`
+              : ''
+          }
+          ${tableHtml(sec.table)}
+          ${sec.tip ? `<p class="flow-tip"><b>خلّي بالك:</b> ${sec.tip}</p>` : ''}
+        </article>`);
+  });
 
-${vocabHtml(lesson.vocab, audio)}
-
-        ${
-          exercises.length
-            ? `<section class="practice" data-lesson="${slug}" data-done="${prog && prog.status === 'completed' ? 1 : 0}">
-          <div class="practice-head">
-            <div>
-              <h2>تمرين الدرس</h2>
-              <p class="sec-sub">${exercises.length} سؤال — اختيار، فراغات، ترتيب، وتوصيل. كل سؤال بيقولك صح ليه وغلط ليه، وفي الآخر نتيجتك. تقدر تعيده زي ما تحب.</p>
-            </div>
-            <div class="quiz-hud" aria-live="polite">
-              <span class="hud-item"><b data-hud-done>0</b><small>من ${exercises.length}</small></span>
-              <span class="hud-item"><b data-hud-score>0</b><small>صح</small></span>
-            </div>
-          </div>
-          <div class="quiz" id="quiz"></div>
-          <div class="quiz-end" id="quizEnd" hidden>
-            <div class="qe-card">
-              <div class="qe-score"><b data-end-score>0</b><span>/ ${exercises.length}</span></div>
-              <p data-end-msg></p>
-              <div class="qe-actions">
-                <button class="btn primary" type="button" data-retry>عيد التمرين</button>
-                <a class="btn ghost" href="/lessons">كل الحصص</a>
+  if (lesson.vocab && lesson.vocab.length) {
+    flowSteps.push(`<article class="flow-card" data-step>
+          <div class="flow-h"><span>★</span><h2>كلمات الدرس</h2></div>
+          <p class="flow-ar">دوس على ▶ تسمع النطق. النطق بالعربي بين علامتين «».</p>
+          <div class="flow-vocab">
+${lesson.vocab
+  .map((w) => {
+    const src = audio && audio[w.en];
+    return `            <div class="vocab-card">
+              <div class="vc-head">
+                <b class="vc-en" dir="ltr">${w.en}</b>
+                ${
+                  src
+                    ? `<button class="vc-play" type="button" data-say="${src}" aria-label="اسمع نطق ${w.en}"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>`
+                    : ''
+                }
               </div>
-              <p class="qe-note" data-end-note hidden>تم حفظ إنك خلّصت الدرس ✓</p>
+              <span class="vc-say">${w.say}</span>
+              <span class="vc-ar">${w.ar}</span>
+            </div>`;
+  })
+  .join('\n')}
+          </div>
+        </article>`);
+  }
+
+  if (lesson.solina) {
+    flowSteps.push(`<article class="flow-card" data-step>
+          <div class="flow-h"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.6" width="6" height="11" rx="3"/><path d="M5.5 11.4a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3.4"/><path d="M8.6 21.4h6.8"/></svg></span><h2>اتكلم مع سولينا</h2></div>
+          <p class="flow-ar">مدرّسة محادثة صوتية: بتنطق الجملة، تسمعك، وتقولك نطقك صح ولا محتاج تعيد. محتاجة إذن الميكروفون.</p>
+          <button type="button" class="btn primary sc-btn" data-solina-open data-lesson="${slug}">ابدأ المحادثة</button>
+        </article>`);
+  }
+
+  if (exercises.length) {
+    flowSteps.push(`<article class="flow-card flow-quiz" data-step data-nav="off">
+          <div class="practice" data-lesson="${slug}" data-done="${prog && prog.status === 'completed' ? 1 : 0}">
+            <div class="practice-head">
+              <div>
+                <h2>تمرين الدرس</h2>
+                <p class="sec-sub">${exercises.length} سؤال — واحد ورا التاني. كل سؤال بيقولك صح ليه وغلط ليه.</p>
+              </div>
+              <div class="quiz-hud" aria-live="polite">
+                <span class="hud-item"><b data-hud-done>0</b><small>من ${exercises.length}</small></span>
+                <span class="hud-item"><b data-hud-score>0</b><small>صح</small></span>
+              </div>
+            </div>
+            <div class="quiz" id="quiz"></div>
+            <div class="quiz-end" id="quizEnd" hidden>
+              <div class="qe-card">
+                <div class="qe-score"><b data-end-score>0</b><span>/ ${exercises.length}</span></div>
+                <p data-end-msg></p>
+                <div class="qe-actions">
+                  <button class="btn primary" type="button" data-retry>عيد التمرين</button>
+                  <a class="btn ghost" href="/lessons">كل الحصص</a>
+                </div>
+                <p class="qe-note" data-end-note hidden>تم حفظ إنك خلّصت الدرس ✓</p>
+              </div>
             </div>
           </div>
           <script type="application/json" id="lesson-data">${quizData.replace(/</g, '\\u003c')}</script>
-        </section>`
-            : `<section class="practice empty"><h2>تمرين الدرس</h2><p class="sec-sub">تمارين الدرس ده بتتجهّز.</p></section>`
-        }
+        </article>`);
+  }
 
-        ${
-          lesson.solina
-            ? `<section class="solina-cta">
-          <div class="sc-txt">
-            <h2>اتكلم مع سولينا</h2>
-            <p>مدرّسة محادثة صوتية: بتنطق الجملة، تسمعك، وتقولك نطقك صح ولا محتاج تعيد. محتاجة إذن الميكروفون.</p>
-          </div>
-          <button type="button" class="btn primary sc-btn" data-solina-open data-lesson="${slug}">ابدأ المحادثة</button>
-        </section>`
-            : ''
-        }
-
-        <div class="lesson-foot">
-          <a class="btn ghost" href="/lessons">← رجوع لكل الحصص</a>
-          <a class="btn soft" href="/learn">مسارك</a>
-          ${reviewDue ? `<a class="btn soft" href="/review">راجع كلماتك (${reviewDue})</a>` : ''}
-          ${next ? `<a class="btn primary" href="/lesson/${next.slug}">اللي بعده: ${next.title}</a>` : ''}
-        </div>
-      </div></section>`;
+  const body = `<section class="flow" data-flow>
+      <div class="flow-bar">
+        <a class="flow-x" href="/lessons" aria-label="خروج من الدرس">✕</a>
+        <div class="flow-prog" role="progressbar" aria-label="تقدّم الدرس"><span class="flow-fill" data-flow-fill></span></div>
+        <div class="flow-count"><b data-flow-now>1</b>/<span data-flow-total>${flowSteps.length}</span></div>
+      </div>
+      <div class="flow-stage">
+${flowSteps.join('\n')}
+      </div>
+      <div class="flow-nav" data-flow-nav>
+        <button class="btn ghost" type="button" data-flow-prev>رجوع</button>
+        <button class="btn primary" type="button" data-flow-next>التالي</button>
+      </div>
+    </section>`;
 
   return html(page({ title: `${lesson.title} | مِداد أكاديمي`, robots: 'noindex,nofollow', body, solinaCss: !!lesson.solina }));
 }

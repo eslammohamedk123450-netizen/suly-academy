@@ -13,17 +13,19 @@ const V = site.version;
 // ---------- أجزاء مشتركة ----------
 const money = (n) => Number(n).toLocaleString('en-US');
 
-const planCard = (p) => `        <div class="plan${p.hot ? ' hot' : ''}">
+const arNum = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+const planPrice = (p) => (p.amount ? `${money(p.amount)} جنيه` : 'السعر على واتساب');
+const planCard = (p) => `        <div class="plan">
           <h3>${p.name}</h3>
-          <div class="dur">${p.days} يوم</div>
-          <div class="pr">${money(p.amount)} جنيه<small>تحويل ${pay.methodLabel} — الإدارة بتفعّل حسابك بعد المراجعة</small></div>
+          <div class="dur">${arNum(p.days)} يوم</div>
+          <div class="pr">${planPrice(p)}<small>تحويل ${pay.methodLabel} — الإدارة بتفعّل حسابك بعد المراجعة</small></div>
           <ul>
             <li>كل حصص المسار المفتوحة</li>
             <li>تمارين وتصحيح فوري</li>
             <li>سولينا للتدريب على النطق</li>
             <li>متابعة تقدّمك ونقاطك</li>
           </ul>
-          <button class="btn${p.hot ? '' : ' soft'}" type="button" data-plan="${p.id}">اشترك</button>
+          <button class="btn primary" type="button" data-plan="${p.id}">اشترك</button>
         </div>`;
 
 const navLinks = (current) =>
@@ -172,6 +174,7 @@ ${lv.sublevels
 const pages = [
   {
     out: 'index.html',
+    dark: true,
     file: 'src/pages/home.html',
     path: '/',
     inner: false,
@@ -386,7 +389,7 @@ for (const p of pages) {
     .replaceAll('{{V}}', V)
     .replaceAll('{{ROBOTS}}', p.noindex ? 'noindex,nofollow' : 'index,follow')
     .replaceAll('{{PAGE_SCRIPT}}', p.script ? `<script src="/assets/${p.script}?v=${V}" defer></script>` : '')
-    .replaceAll('{{BODY_CLASS}}', p.inner ? ' class="inner"' : '')
+    .replaceAll('{{BODY_CLASS}}', p.dark ? ' class="inner dark"' : p.inner ? ' class="inner"' : '')
     .replaceAll('{{HEADER}}', header(p.path))
     .replaceAll('{{BODY}}', read(p.file))
     .replaceAll('{{FOOTER}}', footer());

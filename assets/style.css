@@ -710,3 +710,110 @@ table.orders td{padding:11px 10px;border-bottom:1px solid #F0F2F8;color:#1B2334;
 table.orders small{color:#7A8499;font-size:11.5px;font-weight:600}
 .pill.wait{background:#EEF2FF;color:#3B56D9}
 .btn-sm{height:34px;padding:0 14px;font-size:12.5px;border-radius:999px}
+
+/* ==========================================================
+   ثيم غامق للصفحة الرئيسية بس (body.dark) — نفس كحلي الهيدر
+   ========================================================== */
+body.dark{background:#0B1020;color:#fff}
+body.dark main{background:#0B1020}
+body.dark section{background:transparent}
+body.dark .sec-head h2{color:#fff}
+body.dark .sec-head p{color:rgba(255,255,255,.66)}
+body.dark .sec-link{color:#9AB0FF}
+body.dark .sec-link:hover{color:#C7D3FF}
+body.dark .sec-h{background:rgba(77,107,254,.18);color:#9AB0FF}
+body.dark .page-head h1{color:#fff}
+body.dark .page-head p{color:rgba(255,255,255,.7)}
+
+body.dark .stage,body.dark .course,body.dark .quote,body.dark .sec-card,body.dark .enrol{
+  background:#141B30;border-color:rgba(255,255,255,.10);box-shadow:0 18px 40px -34px rgba(0,0,0,.9);
+}
+body.dark .stage h3,body.dark .stage h4,body.dark .course h3,body.dark .course h4,
+body.dark .quote h4,body.dark .sec-tx b,body.dark .enrol h2{color:#fff}
+body.dark .stage p,body.dark .course p,body.dark .quote p,body.dark .sec-tx span,
+body.dark .enrol p,body.dark .stage-sub,body.dark .by{color:rgba(255,255,255,.66)}
+body.dark .stage-list li{color:rgba(255,255,255,.78)}
+body.dark .stage-list li::before{background:rgba(255,255,255,.16)}
+body.dark .sec-ic{background:rgba(77,107,254,.20);color:#9AB0FF}
+body.dark .sec-card:hover{border-color:rgba(154,176,255,.45);box-shadow:0 16px 34px -26px rgba(0,0,0,.9)}
+body.dark .price{color:#9AB0FF}
+body.dark .course-foot,body.dark .lvl{color:rgba(255,255,255,.6)}
+body.dark .course-body{border-color:rgba(255,255,255,.10)}
+body.dark .btn.soft{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.16)}
+body.dark .btn.ghost{color:#fff;border-color:rgba(255,255,255,.22)}
+body.dark .btn.ghost:hover{background:rgba(255,255,255,.08)}
+body.dark .enrol .note{color:rgba(255,255,255,.55)}
+body.dark .band{background:#0F1730;border-color:rgba(255,255,255,.08)}
+body.dark .band .stat b{color:#fff}
+body.dark .band .stat span{color:rgba(255,255,255,.66)}
+body.dark .note{color:rgba(255,255,255,.55)}
+body.dark footer{background:#0B1020;border-top-color:rgba(255,255,255,.08)}
+body.dark footer .f-brand p,body.dark .f-col a,body.dark .f-bottom,body.dark .f-col h5{color:rgba(255,255,255,.62)}
+body.dark .f-col h5{color:#fff}
+body.dark .f-col a:hover{color:#9AB0FF}
+body.dark .f-bottom{border-top-color:rgba(255,255,255,.08)}
+body.dark .brand-txt small{color:rgba(255,255,255,.7)}
+
+body.dark .stage-tag{background:rgba(255,255,255,.10);color:#C7D3FF;border-color:rgba(255,255,255,.16)}
+body.dark .stage-ic{background:rgba(77,107,254,.20);color:#9AB0FF}
+body.dark .course .thumb,body.dark .thumb{border-color:rgba(255,255,255,.10)}
+body.dark .course-link{color:#9AB0FF}
+body.dark .ava{background:rgba(255,255,255,.10);color:#C7D3FF}
+body.dark .rate{color:rgba(255,255,255,.7)}
+body.dark .lvl{background:rgba(255,255,255,.08);color:#C7D3FF}
+body.dark .big{color:#fff}
+
+body.dark .head-act{background:rgba(255,255,255,.06);box-shadow:none}
+body.dark .login-link{color:#fff}
+body.dark .login-link:hover{color:#9AB0FF}
+@media (max-width:760px){body.dark .head-act{background:none}}
+
+/* ---------- زرار نسخ رقم فودافون كاش ---------- */
+.om-num{font-family:"Inter","Tajawal",sans-serif;font-weight:800;letter-spacing:.4px}
+.copy-num{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px;height:28px;padding:0 12px;border-radius:999px;border:1px solid #D8DFF2;background:#fff;color:var(--accent-dark);font-size:12.5px;font-weight:800;cursor:pointer;transition:background .15s,border-color .15s}
+.copy-num:hover{background:#F2F5FD;border-color:#C3CFF0}
+.copy-num.is-copied{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ---------- تنظيم الصفحة الرئيسية: مسافات أقل وإيقاع مضغوط ---------- */
+body.dark main > section:not(.hero){padding:30px 0}
+body.dark section.hero{padding:0}
+body.dark .sec-head{margin-bottom:16px;align-items:center}
+body.dark .sec-head h2{font-size:25px}
+body.dark .sec-head p{font-size:13.5px;margin-top:3px}
+body.dark .sec-h{width:32px;height:32px;border-radius:10px}
+body.dark .stage-row{gap:14px}
+body.dark .stage-row.single{grid-template-columns:minmax(0,1fr)}
+body.dark .stage{padding:18px 20px 16px}
+body.dark .stage-ic{width:38px;height:38px;border-radius:11px;font-size:16px;margin-bottom:10px}
+body.dark .stage h3{font-size:18px;margin-bottom:4px}
+body.dark .stage-sub{margin-bottom:10px;font-size:13px}
+body.dark .stage-list{gap:6px;margin-bottom:14px}
+body.dark .stage-list li{font-size:13.5px}
+body.dark .stage-list li::before{top:8px;width:5px;height:5px}
+body.dark .secs{gap:10px}
+body.dark .sec-card{padding:14px 16px}
+body.dark .card-grid{gap:14px}
+body.dark .thumb{height:104px}
+body.dark .thumb .big{font-size:36px}
+body.dark .course-body{padding:12px 14px 14px}
+body.dark .course-body h4{font-size:14px}
+body.dark .by{margin-top:6px}
+body.dark .course-foot{padding-top:10px}
+body.dark .band{padding:22px 0}
+body.dark .enrol{padding:26px 24px}
+@media (max-width:760px){
+  body.dark main > section:not(.hero){padding:24px 0}
+  body.dark .sec-head h2{font-size:22px}
+  body.dark .card-grid{grid-template-columns:1fr 1fr;gap:10px}
+  body.dark .thumb{height:86px}
+  body.dark .course-body h4{font-size:13px}
+}
+
+/* كارت المسار الوحيد على الرئيسية: شريط أفقي مضغوط */
+body.dark .stage-row.single .stage{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:16px 20px}
+body.dark .stage-row.single .stage-ic{margin:0}
+body.dark .stage-row.single .stage h3{margin:0}
+body.dark .stage-row.single .stage-sub{margin:0;flex:1 1 180px}
+body.dark .stage-row.single .stage-list{flex-direction:row;flex-wrap:wrap;gap:8px 16px;margin:0;flex:1 1 auto}
+body.dark .stage-row.single .stage-list li{font-size:13px;padding-inline-start:14px}
+body.dark .stage-row.single .stage-tag{margin:0}
