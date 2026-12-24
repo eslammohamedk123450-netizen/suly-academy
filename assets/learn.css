@@ -271,7 +271,7 @@
 .flow-card.is-on{display:block;animation:flowIn .2s ease both}
 @keyframes flowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .flow-card:focus{outline:none}
-.flow-kicker{display:inline-block;margin:0 0 10px;font-size:12.5px;font-weight:800;color:var(--accent);background:rgba(27,58,107,.10);border-radius:999px;padding:5px 12px}
+.flow-kicker{display:inline-block;margin:0 0 10px;font-size:12.5px;font-weight:800;color:#A9C1E8;background:rgba(169,193,232,.10);border:1px solid rgba(169,193,232,.18);border-radius:999px;padding:5px 12px}
 .flow-card h1{font-size:clamp(24px,3.2vw,32px);line-height:1.35;margin:0 0 6px;color:var(--ink)}
 .flow-en{margin:0 0 14px;font-size:15px;font-weight:700;color:rgba(255,255,255,.62);letter-spacing:.2px}
 .flow-lede{margin:0 0 18px;font-size:15.5px;line-height:1.9;color:var(--ink-2)}
