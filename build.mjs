@@ -31,8 +31,8 @@ const header = (current) => `  <header class="site-head">
       </nav>
 
       <div class="head-act">
-        <a class="login-link" href="/login">تسجيل الدخول</a>
-        <a class="btn-cta" href="/signup">إنشاء حساب</a>
+        <!--AUTH_ACT--><a class="login-link" href="/login">تسجيل الدخول</a>
+        <a class="btn-cta" href="/signup">إنشاء حساب</a><!--/AUTH_ACT-->
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileMenu" data-menu-btn>
           <span class="sr-only">القائمة</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -44,8 +44,8 @@ const header = (current) => `  <header class="site-head">
       <nav aria-label="التنقل على الموبايل">
       ${navLinks(current)}
         <div class="mm-actions">
-          <a class="btn soft" href="/login">تسجيل الدخول</a>
-          <a class="btn primary" href="/signup">إنشاء حساب</a>
+          <!--AUTH_MM--><a class="btn soft" href="/login">تسجيل الدخول</a>
+          <a class="btn primary" href="/signup">إنشاء حساب</a><!--/AUTH_MM-->
         </div>
       </nav>
     </div>
@@ -228,6 +228,16 @@ ${trackCard(t)}
       INSTRUCTOR_CARDS: visibleInstructors().map(instructorCard).join('\n'),
       INST_GRID_CLASS: visibleInstructors().length === 1 ? ' solo' : '',
     }),
+  },
+  {
+    out: 'subscriptions.html',
+    file: 'src/pages/subscriptions.html',
+    path: '/subscriptions',
+    inner: true,
+    title: 'الاشتراكات | مِداد أكاديمي',
+    ogTitle: 'الاشتراكات | مِداد أكاديمي',
+    description: 'باقات مِداد أكاديمي ومددها، والدفع تحويل يدوي والإدارة بتفعّل الحساب.',
+    tokens: () => ({}),
   },
   {
     out: 'contact.html',

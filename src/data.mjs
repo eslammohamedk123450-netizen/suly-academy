@@ -16,14 +16,15 @@ export const site = {
   email: 'info@suly.cloud',
   url: 'https://midad.academy.suly.cloud',
   // بيتغيّر مع كل نشر عشان الكاش
-  version: '20261224h',
+  version: '20261224n',
   // القائمة الرئيسية: الترتيب هنا هو الترتيب في الهيدر والفوتر
   nav: [
     { path: '/tracks', label: 'المسارات' },
     { path: '/learn', label: 'مساري' },
     { path: '/lessons', label: 'الحصص' },
     { path: '/instructors', label: 'المدربين' },
-    { path: '/contact', label: 'تواصل معنا' },
+    { path: '/subscriptions', label: 'الاشتراكات' },
+    { path: '/contact', label: 'تواصل' },
   ],
 };
 

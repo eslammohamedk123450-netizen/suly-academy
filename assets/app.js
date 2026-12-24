@@ -2,6 +2,16 @@
 (function () {
   'use strict';
 
+  // الهيدر يفضل ثابت فوق + خلفية وقت التمرير
+  var head = document.querySelector('.site-head');
+  if (head) {
+    var onScroll = function () {
+      head.classList.toggle('is-stuck', window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   // قائمة الموبايل
   var btn = document.querySelector('[data-menu-btn]');
   var menu = document.querySelector('[data-menu]');

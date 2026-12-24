@@ -1,5 +1,5 @@
 import { json, fail, readJson, sameOrigin, str, nowIso } from '../_lib/util.js';
-import { subscriptionOf, progressOf } from '../_lib/util.js';
+import { accessOf, progressOf } from '../_lib/util.js';
 import { lessons } from '../_generated.js';
 
 // تسجيل إن الطالب خلّص الدرس — بيتنادى من صفحة الدرس بعد آخر سؤال
@@ -11,8 +11,8 @@ export async function onRequestPost({ request, env, data }) {
   const slug = str(body?.slug, 120);
   if (!slug || !lessons[slug]) return fail('unknown_lesson', 404);
 
-  const sub = await subscriptionOf(env, data.user.id);
-  if (!sub.active) return fail('locked', 403);
+  const access = await accessOf(env, data.user);
+  if (!access.active) return fail('locked', 403);
 
   const score = Math.max(0, Math.min(999, Number(body?.score) || 0));
   const total = Math.max(0, Math.min(999, Number(body?.total) || 0));

@@ -75,6 +75,19 @@ export async function subscriptionOf(env, userId) {
   return { active: row.ends_at > now, ends_at: row.ends_at, starts_at: row.starts_at, note: row.note ?? null };
 }
 
+// ============================================================
+//  قاعدة الوصول الوحيدة: مين يقدر يفتح المحتوى
+//  الأدمن بيفتح كل حاجة من غير اشتراك — أي بوابة جديدة تستخدم accessOf
+// ============================================================
+export const isAdmin = (user) => !!user && user.role === 'admin';
+
+export async function accessOf(env, user) {
+  if (!user) return { active: false, admin: false, ends_at: null, starts_at: null, note: null };
+  const sub = await subscriptionOf(env, user.id);
+  const admin = isAdmin(user);
+  return { ...sub, admin, active: admin ? true : sub.active };
+}
+
 export const publicUser = (u, sub) => ({
   id: u.id,
   email: u.email,
@@ -83,6 +96,7 @@ export const publicUser = (u, sub) => ({
   role: u.role,
   status: u.status,
   created_at: u.created_at,
+  google: !!u.google_sub,
   subscription: sub ?? { active: false, ends_at: null },
 });
 

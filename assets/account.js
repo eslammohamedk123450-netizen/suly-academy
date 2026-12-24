@@ -36,7 +36,12 @@
             '<a class="btn ghost" href="#" data-logout>تسجيل الخروج</a>' +
           '</div>' +
         '</div>' +
-        '<div class="auth-card">' +
+        (user.google
+          ? '<div class="auth-card">' +
+              '<h2>كلمة السر</h2>' +
+              '<p class="auth-note">حسابك مسجّل بجوجل، ومفيش كلمة سر على مِداد. بتدخل بزرار «الدخول بجوجل» من صفحة الدخول.</p>' +
+            '</div>'
+          : '<div class="auth-card">' +
           '<h2>تغيير كلمة السر</h2>' +
           '<form id="pwForm" novalidate>' +
             '<label class="field"><span>كلمة السر الحالية</span><input type="password" name="current" dir="ltr" autocomplete="current-password" required></label>' +
@@ -44,8 +49,16 @@
             '<div class="form-msg" data-msg role="status" aria-live="polite"></div>' +
             '<button class="btn primary auth-submit" type="submit">حفظ</button>' +
           '</form>' +
-        '</div>' +
-      '</div>';
+        '</div>') +
+      '</div>' +
+      (user.role === 'admin'
+        ? '<div class="auth-card admin-stats" id="adminStats" style="max-width:none;width:100%;margin-top:22px;box-sizing:border-box">' +
+            '<h2>لوحة الإدارة</h2>' +
+            '<p class="auth-sub">أرقام حقيقية من قاعدة البيانات، بتتحدّث مع كل تحميل للصفحة.</p>' +
+            '<div class="stats-grid" data-stats><p class="auth-sub">بنحسب…</p></div>' +
+            '<p class="auth-note"><a href="/admin">إدارة المستخدمين والاشتراكات</a></p>' +
+          '</div>'
+        : '');
 
     var out = root.querySelector('[data-logout]');
     if (out) out.addEventListener('click', function (e) {
@@ -53,8 +66,10 @@
       api('/api/auth/logout', {}).then(function () { location.href = '/'; });
     });
 
+    if (user.role === 'admin') loadStats();
+
     var form = root.querySelector('#pwForm');
-    form.addEventListener('submit', function (e) {
+    if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
       var m = form.querySelector('[data-msg]');
       var btn = form.querySelector('button[type=submit]');
@@ -70,6 +85,36 @@
           m.className = 'form-msg err';
         }
       });
+    });
+  }
+
+  function loadStats() {
+    var box = root.querySelector('[data-stats]');
+    if (!box) return;
+    api('/api/admin/stats').then(function (r) {
+      if (r.status !== 200 || !r.data || !r.data.stats) {
+        box.innerHTML = '<p class="auth-sub">مش قادر أجيب الأرقام دلوقتي.</p>';
+        return;
+      }
+      var s = r.data.stats;
+      var n = function (v) { var x = Number(v); return Number.isFinite(x) ? x.toLocaleString('en-US') : '0'; };
+      var items = [
+        ['الطلاب', s.students],
+        ['المدرسين', s.teachers],
+        ['الأدمن', s.admins],
+        ['اشتراكات نشطة', s.subs_active],
+        ['دروس مخلّصة', s.lessons_done],
+        ['محاولات تعلّم', s.attempts],
+        ['واجبات مسلّمة', s.homework_done],
+        ['كلمات في الحفظ', s.vocab_words],
+        ['إجمالي النقاط', s.xp_total],
+        ['حسابات جديدة (٧ أيام)', s.new_users_week],
+        ['محاولات آخر ٢٤ ساعة', s.attempts_24h],
+        ['طلاب بيتعلّموا', s.learners],
+      ];
+      box.innerHTML = items.map(function (it) {
+        return '<div class="stat"><b>' + n(it[1]) + '</b><span>' + esc(it[0]) + '</span></div>';
+      }).join('');
     });
   }
 

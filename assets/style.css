@@ -74,7 +74,9 @@ ul{margin:0;padding:0;list-style:none}
 .btn.sm{height:38px;padding:0 16px;font-size:13.5px}
 
 /* ---------- الهيدر ---------- */
-.site-head{position:absolute;inset-inline:0;top:0;z-index:60}
+.site-head{position:sticky;inset-inline:0;top:0;z-index:60;transition:background .2s ease,box-shadow .2s ease}
+body:not(.inner) .site-head{margin-bottom:-88px}
+.site-head.is-stuck{background:rgba(255,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(20,30,60,.09);border-bottom:1px solid rgba(20,30,60,.06)}
 .head-in{max-width:1280px;margin:0 auto;height:88px;padding:0 32px;display:flex;align-items:center;gap:18px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#141B2B}
 .brand img{height:42px;width:auto;display:block}
@@ -309,7 +311,7 @@ footer{border-top:1px solid var(--card-border);padding:44px 0 26px;background:#f
    صفحات داخلية + التنقل بين الصفحات
    ========================================================================== */
 
-body.inner .site-head{position:relative;background:#fff;border-bottom:1px solid var(--card-border)}
+body.inner .site-head{position:sticky;background:#fff;border-bottom:1px solid var(--card-border)}
 .head-nav a[aria-current="page"]{background:rgba(77,107,254,.09);color:var(--accent-dark)}
 .mobile-menu a[aria-current="page"]{color:var(--accent-dark)}
 
@@ -611,3 +613,33 @@ body.inner .site-head{position:relative;background:#fff;border-bottom:1px solid 
 .sc-txt p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7;max-width:620px}
 .sc-btn{flex:0 0 auto}
 @media (max-width:900px){.solina-cta{padding:18px}.sc-btn{width:100%}}
+
+/* لوحة الإدارة في /account */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin-top:10px}
+.stat{background:#f5f7ff;border:1px solid #e3e8fb;border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:24px;font-weight:800;color:#1d2440;line-height:1.2}
+.stat span{display:block;margin-top:2px;font-size:13px;color:#5b6480}
+
+/* ---------- باقات الاشتراك ---------- */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;align-items:stretch}
+.plan{background:#fff;border:1px solid #E3E7F2;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 40px -34px rgba(20,30,60,.45)}
+.plan.hot{border-color:var(--accent);box-shadow:0 20px 44px -30px rgba(77,107,254,.55)}
+.plan h3{margin:0;font-size:19px;font-weight:800;color:#141B2B}
+.plan .dur{font-size:13.5px;font-weight:700;color:var(--accent-dark)}
+.plan .pr{font-size:26px;font-weight:900;color:#141B2B;letter-spacing:-.6px}
+.plan .pr small{display:block;font-size:12.5px;font-weight:600;color:#7A8499;margin-top:4px;letter-spacing:0}
+.plan ul{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-direction:column;gap:7px}
+.plan li{position:relative;padding-inline-start:20px;font-size:14px;color:#3D4658;font-weight:500;line-height:1.7}
+.plan li::before{content:"";position:absolute;inset-inline-start:0;top:8px;width:9px;height:9px;border-radius:50%;background:rgba(77,107,254,.22);box-shadow:inset 0 0 0 2px var(--accent)}
+.plan .btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;height:46px;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;font-size:14.5px;text-decoration:none}
+.plan .btn.soft{background:#EEF2FF;color:var(--accent-dark)}
+.plan .btn:hover{background:var(--accent-dark);color:#fff}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:26px}
+.howto .step{background:#fff;border:1px solid #E3E7F2;border-radius:18px;padding:20px}
+.howto .step b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;margin-inline-end:8px}
+.howto .step h4{margin:10px 0 6px;font-size:15.5px;font-weight:800;color:#141B2B}
+.howto .step p{margin:0;font-size:13.5px;color:#3D4658;line-height:1.8}
+@media (max-width:720px){.plan .pr{font-size:23px}}
+
+/* كارت لوحة الإدارة: بعرض الصفحة زي الكروت اللي فوقه */
+.auth-card.admin-stats{max-width:none;margin:22px 0 0;width:100%}

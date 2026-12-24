@@ -1,5 +1,5 @@
 import { header, footer, lessons, V } from '../_generated.js';
-import { subscriptionOf, progressOf } from '../_lib/util.js';
+import { accessOf, progressOf } from '../_lib/util.js';
 import { lessonVideo, lessonAudio } from '../_lib/media.js';
 import { starsFor, nextOf, reviewDueCount } from '../_lib/learn.js';
 
@@ -145,7 +145,7 @@ export async function onRequestGet({ env, data, params, request }) {
     });
   }
 
-  const sub = await subscriptionOf(env, data.user.id);
+  const sub = await accessOf(env, data.user);
 
   // 2) مسجّل بس الاشتراك مش نشط → قفل
   if (!sub.active) {

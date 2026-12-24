@@ -1,4 +1,4 @@
-import { json, fail, readJson, sameOrigin, str, subscriptionOf } from '../../_lib/util.js';
+import { json, fail, readJson, sameOrigin, str, accessOf } from '../../_lib/util.js';
 import { lessons } from '../../_generated.js';
 import {
   starsFor,
@@ -23,8 +23,8 @@ export async function onRequestPost({ request, env, data }) {
   const lesson = lessons[slug];
   if (!lesson) return fail('unknown_lesson', 404);
 
-  const sub = await subscriptionOf(env, uid);
-  if (!sub.active) return fail('locked', 403);
+  const access = await accessOf(env, data.user);
+  if (!access.active) return fail('locked', 403);
 
   const total = Math.max(0, Math.min(999, Number(body?.total) || 0));
   const score = Math.max(0, Math.min(total, Number(body?.score) || 0));

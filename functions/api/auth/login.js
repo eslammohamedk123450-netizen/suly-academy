@@ -1,4 +1,4 @@
-import { fail, json, readJson, sameOrigin, str, ipOf, recordAttempt, tooMany, subscriptionOf, publicUser } from '../../_lib/util.js';
+import { fail, json, readJson, sameOrigin, str, ipOf, recordAttempt, tooMany, accessOf, publicUser } from '../../_lib/util.js';
 import { verifyPassword, burnTime, createSession, sessionCookie, sessionSecret } from '../../_lib/auth.js';
 
 export async function onRequestPost({ request, env }) {
@@ -37,7 +37,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   await recordAttempt(env, { email, ip, ok: 1 });
-  const sub = await subscriptionOf(env, user.id);
+  const sub = await accessOf(env, user);
   const token = await createSession(user.id, sessionSecret(env));
 
   return json({ ok: true, user: publicUser(user, sub) }, 200, { 'set-cookie': sessionCookie(token) });
