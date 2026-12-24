@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 
 const PORT = Number(process.env.PORT || 8123);
-const DBF = '/tmp/midad-preview.db';
+const DBF = process.env.DBF || '/tmp/midad-preview.db';
 const fresh = !existsSync(DBF);
 const db = new DatabaseSync(DBF);
 for (const f of ['db/schema.sql', 'db/progress.sql', 'db/learn.sql']) db.exec(await readFile(f, 'utf8'));
@@ -27,7 +27,7 @@ function prep(sql, args = []) {
   };
 }
 const env = { DB: { prepare: prep, batch: async (l) => Promise.all(l.map((s) => s.run())) }, SESSION_SECRET: 'x'.repeat(40) };
-const user = db.prepare('SELECT id,email,name,phone,role,status,created_at FROM users WHERE id = ?').get(uid);
+const user = process.env.GUEST === '1' ? null : db.prepare('SELECT id,email,name,phone,role,status,created_at FROM users WHERE id = ?').get(uid);
 
 const mods = {
   'api/learn/state': await import('../functions/api/learn/state.js'),
