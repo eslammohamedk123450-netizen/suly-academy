@@ -4,6 +4,8 @@ import { plans, pay } from '../_generated.js';
 // إنشاء طلب اشتراك — بيحصل بعد ما العميل يحوّل فودافون كاش
 export async function onRequestPost({ request, env, data }) {
   if (!sameOrigin(request)) return fail('origin', 403);
+  // الطلب محتاج حساب: التفعيل بيحصل على الحساب، ومفيش تحويل من غير حساب
+  if (!data.user) return fail('سجّل دخولك الأول عشان نقدر نفعّل حسابك بعد التحويل.', 401);
 
   const body = await readJson(request);
   const name = str(body?.name, 60);

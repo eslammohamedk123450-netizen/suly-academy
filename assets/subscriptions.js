@@ -12,6 +12,7 @@
   var current = null;
 
   var steps = {
+    0: modal.querySelector('[data-step="0"]'),
     1: modal.querySelector('[data-step="1"]'),
     2: modal.querySelector('[data-step="2"]'),
     3: modal.querySelector('[data-step="3"]'),
@@ -24,13 +25,20 @@
   function open(id) {
     current = plans.filter(function (p) { return p.id === id; })[0];
     if (!current) return;
+    modal.hidden = false;
+    document.body.classList.add('om-open');
+    // لازم يكون داخل بحساب عشان نقدر نفعّل حسابه بعد التحويل
+    fetch('/api/auth/me', { credentials: 'same-origin' }).then(function (r) {
+      if (r.status === 200) { fillAndShow(1); } else { show(0); }
+    }).catch(function () { show(0); });
+  }
+
+  function fillAndShow(n) {
     modal.querySelector('[data-om-plan]').textContent = current.name;
     modal.querySelector('[data-om-days]').textContent = current.days + ' يوم';
     modal.querySelector('[data-om-amount]').textContent = Number(current.amount).toLocaleString('en-US') + ' جنيه';
     modal.querySelector('[data-om-number]').textContent = pay.vodafoneCashDisplay || pay.vodafoneCash || '';
-    modal.hidden = false;
-    document.body.classList.add('om-open');
-    show(1);
+    show(n);
     var f = modal.querySelector('[data-step="1"]');
     if (f) f.focus();
   }

@@ -40,6 +40,18 @@
     <div class="om-card" role="dialog" aria-modal="true" aria-labelledby="omTitle">
       <button class="om-x" type="button" aria-label="إغلاق" data-om-close>&times;</button>
 
+      <div class="om-step" data-step="0" hidden>
+        <h2 id="omTitle">سجّل دخولك الأول</h2>
+        <p class="om-note">عشان نقدر نفعّل حسابك بعد التحويل، لازم تكون داخل بحسابك. سجّل دخولك أو اعمل حساب، وترجع تكمّل نفس الباقة على طول.</p>
+        <div class="om-actions">
+          <a class="btn primary" href="/login?next=/subscriptions">تسجيل الدخول</a>
+          <a class="btn soft" href="/signup?next=/subscriptions">إنشاء حساب</a>
+        </div>
+        <div class="om-actions" style="margin-top:8px">
+          <button class="btn ghost" type="button" data-om-close>إلغاء</button>
+        </div>
+      </div>
+
       <div class="om-step" data-step="1">
         <h2 id="omTitle">تفاصيل الدفع</h2>
         <dl class="om-kv">
