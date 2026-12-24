@@ -389,7 +389,7 @@ for (const p of pages) {
     .replaceAll('{{V}}', V)
     .replaceAll('{{ROBOTS}}', p.noindex ? 'noindex,nofollow' : 'index,follow')
     .replaceAll('{{PAGE_SCRIPT}}', p.script ? `<script src="/assets/${p.script}?v=${V}" defer></script>` : '')
-    .replaceAll('{{BODY_CLASS}}', p.dark ? ' class="inner dark"' : p.inner ? ' class="inner"' : '')
+    .replaceAll('{{BODY_CLASS}}', p.inner || p.dark ? ' class="inner dark"' : '')
     .replaceAll('{{HEADER}}', header(p.path))
     .replaceAll('{{BODY}}', read(p.file))
     .replaceAll('{{FOOTER}}', footer());
