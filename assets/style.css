@@ -26,6 +26,8 @@
   --glow:0 0 0 1px var(--accent), 0 0 30px rgba(77,107,254,.18);
   --wrap:1200px;
   --pad:32px;
+  --navy:#0B1020;
+  --navy-card:#151E36;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -211,13 +213,19 @@ section{padding:62px 0}
 .enrol .btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
 
 /* ---------- الفوتر ---------- */
-footer{border-top:1px solid var(--card-border);padding:44px 0 26px;background:#fff}
+/* الفوتر غامق بنفس كحلي الهيدر، وشكله واحد في كل الصفحات */
+footer{border-top:1px solid rgba(255,255,255,.10);padding:44px 0 26px;background:var(--navy);color:#fff}
+footer .logo{color:#fff}
+footer .logo-img{filter:brightness(0) invert(1)}
+footer .logo-txt span{color:rgba(255,255,255,.55)}
 .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
-.f-brand p{font-size:13px;color:var(--muted);margin-top:12px;max-width:34ch;font-weight:500}
-.f-col h5{margin:0 0 10px;font-size:13px;font-weight:800}
-.f-col a{display:block;font-size:13px;color:var(--muted);padding:4px 0;font-weight:500}
-.f-col a:hover{color:var(--accent)}
-.f-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:32px;padding-top:18px;border-top:1px solid var(--card-border);font-size:12px;color:var(--dim);font-weight:500;flex-wrap:wrap}
+.f-brand p{font-size:13px;color:rgba(255,255,255,.62);margin-top:12px;max-width:34ch;font-weight:500}
+.f-col h5{margin:0 0 10px;font-size:13px;font-weight:800;color:#fff}
+.f-col a{display:block;font-size:13px;color:rgba(255,255,255,.62);padding:4px 0;font-weight:500}
+.f-col a:hover{color:#9AB0FF}
+.f-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.10);font-size:12px;color:rgba(255,255,255,.55);font-weight:500;flex-wrap:wrap}
+.f-bottom a{color:rgba(255,255,255,.62);text-decoration:none}
+.f-bottom a:hover{color:#9AB0FF}
 
 /* ==========================================================================
    الاستجابة
@@ -714,8 +722,8 @@ table.orders small{color:#7A8499;font-size:11.5px;font-weight:600}
 /* ==========================================================
    ثيم غامق للصفحة الرئيسية بس (body.dark) — نفس كحلي الهيدر
    ========================================================== */
-body.dark{background:#0B1020;color:#fff}
-body.dark main{background:#0B1020}
+body.dark{background:var(--navy);color:#fff}
+body.dark main{background:var(--navy)}
 body.dark section{background:transparent}
 body.dark .sec-head h2{color:#fff}
 body.dark .sec-head p{color:rgba(255,255,255,.66)}
@@ -726,7 +734,7 @@ body.dark .page-head h1{color:#fff}
 body.dark .page-head p{color:rgba(255,255,255,.7)}
 
 body.dark .stage,body.dark .course,body.dark .quote,body.dark .sec-card,body.dark .enrol{
-  background:#141B30;border-color:rgba(255,255,255,.10);box-shadow:0 18px 40px -34px rgba(0,0,0,.9);
+  background:var(--navy-card);border-color:rgba(255,255,255,.12);box-shadow:0 18px 40px -34px rgba(0,0,0,.9);
 }
 body.dark .stage h3,body.dark .stage h4,body.dark .course h3,body.dark .course h4,
 body.dark .quote h4,body.dark .sec-tx b,body.dark .enrol h2{color:#fff}
@@ -743,11 +751,11 @@ body.dark .btn.soft{background:rgba(255,255,255,.08);color:#fff;border-color:rgb
 body.dark .btn.ghost{color:#fff;border-color:rgba(255,255,255,.22)}
 body.dark .btn.ghost:hover{background:rgba(255,255,255,.08)}
 body.dark .enrol .note{color:rgba(255,255,255,.55)}
-body.dark .band{background:#0F1730;border-color:rgba(255,255,255,.08)}
+body.dark .band{background:#101830;border-color:rgba(255,255,255,.08)}
 body.dark .band .stat b{color:#fff}
 body.dark .band .stat span{color:rgba(255,255,255,.66)}
 body.dark .note{color:rgba(255,255,255,.55)}
-body.dark footer{background:#0B1020;border-top-color:rgba(255,255,255,.08)}
+body.dark footer{background:var(--navy);border-top-color:rgba(255,255,255,.10)}
 body.dark footer .f-brand p,body.dark .f-col a,body.dark .f-bottom,body.dark .f-col h5{color:rgba(255,255,255,.62)}
 body.dark .f-col h5{color:#fff}
 body.dark .f-col a:hover{color:#9AB0FF}
@@ -817,3 +825,56 @@ body.dark .stage-row.single .stage-sub{margin:0;flex:1 1 180px}
 body.dark .stage-row.single .stage-list{flex-direction:row;flex-wrap:wrap;gap:8px 16px;margin:0;flex:1 1 auto}
 body.dark .stage-row.single .stage-list li{font-size:13px;padding-inline-start:14px}
 body.dark .stage-row.single .stage-tag{margin:0}
+
+/* ==========================================================================
+   الصفحة الرئيسية — هوية أكاديمية كلاسيكية على الكحلي (بدون أزرق كهربي)
+   ========================================================================== */
+body.dark{
+  --accent:#1B3A6B;
+  --accent-dark:#16325C;
+  --accent-soft:#2B5288;
+  --gold:#1B3A6B;
+  --gold-ink:#A9C1E8;
+  --shadow-card:none;
+  --shadow-float:none;
+  --glow:none;
+}
+/* أزرار مستطيلة، لون واحد مسطّح، بدون جلو أو ظل ملوّن */
+body.dark .btn,
+body.dark .btn.primary,
+body.dark .btn.soft,
+body.dark .btn.ghost,
+body.dark .btn-cta,
+body.dark .enrol .btn,
+body.dark .login-link{
+  border-radius:7px;
+  box-shadow:none;
+  background-image:none;
+}
+body.dark .btn:hover,
+body.dark .btn.primary:hover,
+body.dark .btn-cta:hover,
+body.dark .enrol .btn:hover{transform:none}
+body.dark .btn.primary,
+body.dark .btn-cta,
+body.dark .enrol .btn{background:#1B3A6B;color:#fff;border:1px solid #2B5288;box-shadow:none}
+body.dark .btn.primary:hover,
+body.dark .btn-cta:hover,
+body.dark .enrol .btn:hover{background:#16325C;border-color:#3A6296}
+body.dark .btn.soft{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18)}
+body.dark .btn.soft:hover{background:rgba(255,255,255,.12)}
+body.dark .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22)}
+body.dark .btn.ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.34)}
+body.dark .head-act{border-radius:8px;background:rgba(255,255,255,.06);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.dark .login-link{color:#fff}
+body.dark .login-link:hover{background:rgba(255,255,255,.08)}
+/* أيقونات وشرائط بلون كحلي كلاسيكي هادي */
+body.dark .sec-h,body.dark .sec-ic,body.dark .stage-ic{background:rgba(27,58,107,.55);color:#A9C1E8;border:1px solid rgba(169,193,232,.16)}
+body.dark .sec-link,body.dark .sec-link:hover,body.dark .price{color:#A9C1E8}
+body.dark .stage-tag{border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.72)}
+body.dark .hp-eyebrow{border-radius:6px;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22)}
+/* بدون تدرجات لونية على الصور المصغّرة أو الأشرطة */
+body.dark .thumb.a,body.dark .thumb.b,body.dark .thumb.c{background:#16325C}
+body.dark .band{background:#101830;border-color:rgba(255,255,255,.08)}
+body.dark .sec-card,body.dark .stage,body.dark .course,body.dark .enrol,body.dark .quote{box-shadow:none}
+body.dark .sec-card:hover{box-shadow:none;border-color:rgba(169,193,232,.40)}
