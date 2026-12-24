@@ -109,16 +109,7 @@ const videoHtml = (found, v) => {
         <div class="vs-frame"><iframe src="${found.src}" title="فيديو شرح الدرس" allowfullscreen loading="lazy"></iframe></div>
       </div>`;
   }
-  return `      <div class="video-slot" id="video">
-        <div class="vs-inner">
-          <span class="vs-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          <div class="vs-txt">
-            <b>فيديو شرح الدرس</b>
-            <p>${(v && v.note) || 'هيتسجّل ويتحط هنا.'}</p>
-          </div>
-          <span class="vs-tag">قريبًا</span>
-        </div>
-      </div>`;
+  return '';
 };
 
 export async function onRequestGet({ env, data, params, request }) {

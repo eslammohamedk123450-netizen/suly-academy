@@ -329,6 +329,9 @@ ${trackCard(t)}
     title: 'الشروط والأحكام | مِداد أكاديمي',
     ogTitle: 'الشروط والأحكام | مِداد أكاديمي',
     description: 'شروط استخدام مِداد أكاديمي: الحساب، الاشتراك، المحتوى، والاستخدام العادل.',
+    tokens: () => ({}),
+  },
+  {
     out: 'learn.html',
     file: 'src/pages/learn.html',
     path: '/learn',
