@@ -2,7 +2,7 @@ import { header, footer, lessons, V } from '../_generated.js';
 import { subscriptionOf, progressOf } from '../_lib/util.js';
 import { lessonVideo, lessonAudio } from '../_lib/media.js';
 
-const page = ({ title, robots, body }) => `<!doctype html>
+const page = ({ title, robots, body, solinaCss }) => `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -17,6 +17,7 @@ const page = ({ title, robots, body }) => `<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=${V}">
+${solinaCss ? `<link rel="stylesheet" href="/solina/solina.css?v=${V}">` : ''}
 </head>
 <body class="inner">
 <a class="sr-only" href="#main">تخطَّ إلى المحتوى</a>
@@ -28,6 +29,8 @@ ${footer}
 <script src="/assets/app.js?v=${V}" defer></script>
 <script src="/assets/auth.js?v=${V}" defer></script>
 <script src="/assets/lesson.js?v=${V}" defer></script>
+${solinaCss ? `<script src="/solina/solina.js?v=${V}"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){if(window.SolinaVoice)SolinaVoice.autoMount();});</script>` : ''}
 </body>
 </html>`;
 
@@ -251,12 +254,24 @@ ${vocabHtml(lesson.vocab, audio)}
             : `<section class="practice empty"><h2>تمرين الدرس</h2><p class="sec-sub">تمارين الدرس ده بتتجهّز.</p></section>`
         }
 
+        ${
+          lesson.solina
+            ? `<section class="solina-cta">
+          <div class="sc-txt">
+            <h2>اتكلم مع سولينا</h2>
+            <p>مدرّسة محادثة صوتية: بتنطق الجملة، تسمعك، وتقولك نطقك صح ولا محتاج تعيد. محتاجة إذن الميكروفون.</p>
+          </div>
+          <button type="button" class="btn primary sc-btn" data-solina-open data-lesson="${slug}">ابدأ المحادثة</button>
+        </section>`
+            : ''
+        }
+
         <div class="lesson-foot">
           <a class="btn ghost" href="/lessons">← رجوع لكل الحصص</a>
         </div>
       </div></section>`;
 
-  return html(page({ title: `${lesson.title} | مِداد أكاديمي`, robots: 'noindex,nofollow', body }));
+  return html(page({ title: `${lesson.title} | مِداد أكاديمي`, robots: 'noindex,nofollow', body, solinaCss: !!lesson.solina }));
 }
 
 export const onRequest = () => html('method not allowed', 405);

@@ -80,7 +80,7 @@ ${visibleTracks().map((t) => `          <a href="/tracks">${t.short}</a>`).join(
       </div>
       <div class="f-bottom">
         <span>© 2026 ${site.name} — <span style="white-space:nowrap">${site.parent}</span>. كل الحقوق محفوظة.</span>
-        <span>${site.name} — النسخة الأولى</span>
+        <span><a href="/privacy">سياسة الخصوصية</a> · <a href="/privacy-terms">الشروط والأحكام</a> · ${site.name} — النسخة الأولى</span>
       </div>
     </div>
   </footer>`;
@@ -280,6 +280,26 @@ ${trackCard(t)}
     title: 'لوحة الإدارة | مِداد أكاديمي',
     ogTitle: 'لوحة الإدارة | مِداد أكاديمي',
     description: 'لوحة إدارة مِداد أكاديمي.',
+    tokens: () => ({}),
+  },
+  {
+    out: 'privacy.html',
+    file: 'src/pages/privacy.html',
+    path: '/privacy',
+    inner: true,
+    title: 'سياسة الخصوصية | مِداد أكاديمي',
+    ogTitle: 'سياسة الخصوصية | مِداد أكاديمي',
+    description: 'سياسة الخصوصية في مِداد أكاديمي: إيه البيانات اللي بنجمعها، ليه، ومين بيشوفها.',
+    tokens: () => ({}),
+  },
+  {
+    out: 'privacy-terms.html',
+    file: 'src/pages/privacy-terms.html',
+    path: '/privacy-terms',
+    inner: true,
+    title: 'الشروط والأحكام | مِداد أكاديمي',
+    ogTitle: 'الشروط والأحكام | مِداد أكاديمي',
+    description: 'شروط استخدام مِداد أكاديمي: الحساب، الاشتراك، المحتوى، والاستخدام العادل.',
     tokens: () => ({}),
   },
   {

@@ -11,6 +11,7 @@ export const greetingsLesson = {
   titleEn: 'Greetings & Introducing Yourself',
   code: 'A1.1 · الدرس ١',
   kind: 'درس مسجّل',
+  solina: true,
   price: 'بالاشتراك',
   minutes: 25,
   summary: 'أول درس في المستوى A1: تتسلّم وتودّع، تعرّف بنفسك في أربع جمل، وتستخدم am / is / are صح.',
