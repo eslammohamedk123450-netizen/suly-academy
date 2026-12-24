@@ -16,7 +16,7 @@ export const site = {
   email: 'info@suly.cloud',
   url: 'https://midad.academy.suly.cloud',
   // بيتغيّر مع كل نشر عشان الكاش
-  version: '20261224n',
+  version: '20261224v',
   // القائمة الرئيسية: الترتيب هنا هو الترتيب في الهيدر والفوتر
   nav: [
     { path: '/tracks', label: 'المسارات' },
@@ -45,7 +45,7 @@ export const tracks = [
     tagline: 'من الصفر لحد المحادثة',
     letter: 'E',
     iconTone: 'b',
-    status: 'قيد التجهيز',
+    status: 'ضمن خطة المسار',
     bullets: ['قواعد الأساس', 'محادثة يومية', 'تدريب على الاستماع'],
     levels: [
       {
@@ -84,11 +84,11 @@ export const tracks = [
     tagline: 'تأسيس القراءة والقرآن',
     letter: 'ن',
     iconTone: 'g',
-    status: 'قيد التجهيز',
+    status: 'ضمن خطة المسار',
     bullets: ['الحروف والحركات', 'قراءة الكلمات والآيات', 'تصحيح فردي'],
     courses: [
-      soon({ title: 'الحروف المفردة ومخارجها', slug: 'qaidah-huruf', level: 'مبتدئ', kind: 'درس مسجّل', price: 'قريبًا', thumb: 'b', letter: 'ن' }),
-      soon({ title: 'المدود والتنوين في المصحف', slug: 'qaidah-mudud', level: 'مبتدئ', kind: 'درس مسجّل', price: 'قريبًا', thumb: 'b', letter: 'ن' }),
+      soon({ title: 'الحروف المفردة ومخارجها', slug: 'qaidah-huruf', level: 'مبتدئ', kind: 'درس مسجّل', price: 'ضمن المسار', thumb: 'b', letter: 'ن' }),
+      soon({ title: 'المدود والتنوين في المصحف', slug: 'qaidah-mudud', level: 'مبتدئ', kind: 'درس مسجّل', price: 'ضمن المسار', thumb: 'b', letter: 'ن' }),
     ],
     instructors: [
       { name: 'مدرّسة القاعدة النورانية', role: 'مسار النورانية', note: 'هيتعلن مع فتح المسار', letter: 'ن', tone: 'gold' },
@@ -102,11 +102,11 @@ export const tracks = [
     tagline: 'أساسيات النظم وقواعد البيانات',
     letter: '⌘',
     iconTone: 'n',
-    status: 'قيد التجهيز',
+    status: 'ضمن خطة المسار',
     bullets: ['دورة حياة المعلومات', 'تصميم قاعدة بيانات', 'مشروع تطبيقي'],
     courses: [
-      soon({ title: 'قواعد البيانات والعلاقات', slug: 'is-databases', level: 'مبتدئ', kind: 'درس مسجّل', price: 'قريبًا', thumb: 'c', letter: '⌘' }),
-      soon({ title: 'أمن المعلومات: السرية والسلامة', slug: 'is-security', level: 'متوسط', kind: 'درس مسجّل', price: 'قريبًا', thumb: 'c', letter: '⌘' }),
+      soon({ title: 'قواعد البيانات والعلاقات', slug: 'is-databases', level: 'مبتدئ', kind: 'درس مسجّل', price: 'ضمن المسار', thumb: 'c', letter: '⌘' }),
+      soon({ title: 'أمن المعلومات: السرية والسلامة', slug: 'is-security', level: 'متوسط', kind: 'درس مسجّل', price: 'ضمن المسار', thumb: 'c', letter: '⌘' }),
     ],
     instructors: [
       { name: 'مدرّس نظم المعلومات', role: 'مسار نظم المعلومات', note: 'هيتعلن مع فتح المسار', letter: '⌘', tone: 'navy' },

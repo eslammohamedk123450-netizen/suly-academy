@@ -84,7 +84,7 @@
   LEARN.confetti = function (count) {
     if (reduced()) return;
     var wrap = el('div', 'celebrate');
-    var colors = ['#4D6BFE', '#F3B32B', '#6E86FF', '#1B2334', '#9FD8A9'];
+    var colors = ['#4D6BFE', '#3B56D9', '#6E86FF', '#1B2334', '#9AB0FF'];
     for (var i = 0; i < (count || 44); i++) {
       var c = el('i', 'confetti');
       c.style.left = Math.random() * 100 + 'vw';

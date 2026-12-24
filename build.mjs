@@ -59,7 +59,7 @@ const footer = () => `  <footer>
             <img class="logo-img" src="/assets/midad-mark.svg?v=${V}" width="23" height="42" alt="${site.name}">
             <span class="logo-txt"><b>${site.name}</b><span>SULY TECHNOLOGIES</span></span>
           </a>
-          <p>${site.name} تابعة لـ <span style="white-space:nowrap">${site.parent}</span>. الصفحة دي النسخة الأولى، والمحتوى المعروض توضيحي.</p>
+          <p>${site.name} تابعة لـ <span style="white-space:nowrap">${site.parent}</span>. تعلّم · إتقان · نجاح.</p>
         </div>
         <div class="f-col">
           <h5>المسارات</h5>
@@ -80,7 +80,7 @@ ${visibleTracks().map((t) => `          <a href="/tracks">${t.short}</a>`).join(
       </div>
       <div class="f-bottom">
         <span>© 2026 ${site.name} — <span style="white-space:nowrap">${site.parent}</span>. كل الحقوق محفوظة.</span>
-        <span><a href="/privacy">سياسة الخصوصية</a> · <a href="/privacy-terms">الشروط والأحكام</a> · ${site.name} — النسخة الأولى</span>
+        <span><a href="/privacy">سياسة الخصوصية</a> · <a href="/privacy-terms">الشروط والأحكام</a> · ${site.name} — تعلّم · إتقان · نجاح</span>
       </div>
     </div>
   </footer>`;
@@ -121,7 +121,7 @@ const lessonRow = (l, n) => `            <a class="lesson-row${l.placeholder ? '
                 <b>${l.title}</b>
                 <small>${l.summary || ''}</small>
               </span>
-              <span class="lr-meta">${l.placeholder ? 'قريبًا' : l.minutes + ' دقيقة'}</span>
+              <span class="lr-meta">${l.placeholder ? 'ضمن الخطة' : l.minutes + ' دقيقة'}</span>
             </a>`;
 
 // المسار بمستوياته: المسار → المستوى → الدرس
@@ -142,7 +142,7 @@ ${lv.sublevels
             ${
               sl.lessons.length
                 ? `<div class="lesson-list">\n${sl.lessons.map((l, i) => lessonRow(l, i + 1)).join('\n')}\n            </div>`
-                : '<p class="sl-empty">حصص الجزء ده بتتجهّز.</p>'
+                : '<p class="sl-empty">حصص الجزء ده في خطة المسار.</p>'
             }
           </div>`
   )
@@ -163,7 +163,7 @@ const pages = [
     title: 'مِداد أكاديمي | اللغة الإنجليزية من الأساسيات للمحادثة — Suly Technologies',
     ogTitle: 'مِداد أكاديمي | اللغة الإنجليزية من الأساسيات للمحادثة',
     description:
-      'مِداد أكاديمي: مسار اللغة الإنجليزية من الأساسيات للمحادثة — حصص مرتّبة واختبار بعد كل درس. النسخة الأولى بتتجهّز. من منتجات Suly Technologies.',
+      'مِداد أكاديمي: مسار اللغة الإنجليزية من الأساسيات للمحادثة — حصص مرتّبة واختبار بعد كل درس. تعلّم · إتقان · نجاح. من منتجات Suly Technologies.',
     tokens: () => ({
       TRACK_CARDS: visibleTracks().map(trackCard).join('\n'),
       COURSE_PREVIEW: visibleCourses().slice(0, 3).map(courseCard).join('\n'),
