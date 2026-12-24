@@ -338,6 +338,7 @@ export async function pathState(env, userId) {
         title: l.title,
         minutes: l.minutes,
         status: s?.status === 'done' ? 'done' : 'open',
+        xp: 10,
         stars: s?.stars || 0,
         best: s?.best_score || 0,
         bestTotal: s?.best_total || 0,
@@ -353,6 +354,20 @@ export async function pathState(env, userId) {
       pct: lessonsOut.length ? Math.round((done / lessonsOut.length) * 100) : 0,
     };
   });
+
+  // الترتيب: الدرس اللي بعده بس هو المفتوح، والباقي مقفول لحد ما اللي قبله يخلص
+  let gateOpen = true;
+  for (const u of list) {
+    for (const l of u.lessons) {
+      if (l.status === 'done') continue;
+      if (gateOpen) {
+        l.status = 'open';
+        gateOpen = false;
+      } else {
+        l.status = 'locked';
+      }
+    }
+  }
 
   // أول درس مش مخلّص = "أنت هنا"
   let current = null;

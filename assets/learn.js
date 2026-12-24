@@ -178,6 +178,17 @@
     hud.appendChild(goal);
     root.appendChild(hud);
 
+    // كمّل من هنا — أوضح حاجة في الصفحة
+    if (st.current && st.current.slug && st.doneCount < st.totalCount) {
+      var cont = el('a', 'cont-card');
+      cont.href = '/lesson/' + encodeURIComponent(st.current.slug);
+      cont.innerHTML =
+        '<span class="cont-tx"><b>كمّل من هنا</b><span>' + esc(st.current.title) +
+        ' · ' + (st.current.minutes || 20) + ' دقيقة · +' + (st.current.xp || 10) + ' نقطة</span></span>' +
+        '<span class="cont-go">يلا نبدأ ←</span>';
+      root.appendChild(cont);
+    }
+
     var cards = el('div', 'doCards');
     cards.appendChild(
       el(
@@ -227,20 +238,23 @@
         path.appendChild(el('li', 'pnode-row', '<div class="pnode"><span class="pnode-m">حصص الجزء ده بتتجهّز.</span></div>'));
       }
       u.lessons.forEach(function (l, i) {
+        var isLocked = l.status === 'locked';
         var isCurrent = l.slug === currentSlug && l.status !== 'done';
-        var cls = l.status === 'done' ? 'done' : isCurrent ? 'current' : 'open';
+        var cls = l.status === 'done' ? 'done' : isLocked ? 'locked' : isCurrent ? 'current' : 'open';
         var row = el('li', 'pnode-row');
-        var node = el('a', 'pnode ' + cls);
-        node.href = '/lesson/' + encodeURIComponent(l.slug);
+        var node = el(isLocked ? 'div' : 'a', 'pnode ' + cls);
+        if (!isLocked) node.href = '/lesson/' + encodeURIComponent(l.slug);
         var inner =
           (isCurrent && l.status !== 'done' ? '<span class="here-tag">أنت هنا</span>' : '') +
           '<span class="pnode-btn">' +
-          (l.status === 'done' ? ICO.check : String(i + 1)) +
+          (l.status === 'done' ? ICO.check : isLocked ? ICO.lock : String(i + 1)) +
           '</span>' +
           '<span class="pnode-t">' + esc(l.title) + '</span>';
         inner += l.status === 'done'
-          ? '<span class="pnode-m">' + (l.best ? l.best + '/' + l.bestTotal : 'خلصت') + '</span>'
-          : '<span class="pnode-m">' + (l.minutes || 20) + ' دقيقة</span>';
+          ? '<span class="pnode-m">' + (l.best ? l.best + '/' + l.bestTotal : 'خلصت') + ' · +' + (l.xp || 10) + ' نقطة</span>'
+          : isLocked
+            ? '<span class="pnode-m">يتفتح بعد اللي قبله</span>'
+            : '<span class="pnode-m">' + (l.minutes || 20) + ' دقيقة · +' + (l.xp || 10) + ' نقطة</span>';
         node.innerHTML = inner;
         if (l.status === 'done') node.appendChild(starRow(l.stars || 0));
         row.appendChild(node);

@@ -316,3 +316,11 @@
 .flow-h svg{width:16px;height:16px}
 
 .flow-card h1:focus-visible,.flow-card h2:focus-visible,.flow-card:focus-visible{outline:none}
+
+/* كمّل من هنا */
+.cont-card{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 4px;padding:16px 20px;border-radius:14px;background:#151E36;border:1px solid rgba(255,255,255,.14);text-decoration:none;color:#fff;transition:border-color .15s}
+.cont-card:hover{border-color:rgba(169,193,232,.45)}
+.cont-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cont-tx b{font-size:15.5px;font-weight:800}
+.cont-tx span{font-size:13px;color:rgba(255,255,255,.66);font-weight:600}
+.cont-go{flex:0 0 auto;font-size:13.5px;font-weight:800;color:#A9C1E8;white-space:nowrap}
