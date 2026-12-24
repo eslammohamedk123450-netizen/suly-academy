@@ -1,5 +1,6 @@
 import { header, footer, lessons, V } from '../_generated.js';
 import { subscriptionOf, progressOf } from '../_lib/util.js';
+import { lessonVideo, lessonAudio } from '../_lib/media.js';
 
 const page = ({ title, robots, body }) => `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -61,29 +62,44 @@ const sectionHtml = (s) => `        <section class="ls">
           ${s.tip ? `<p class="ls-tip"><span aria-hidden="true">💡</span> ${s.tip}</p>` : ''}
         </section>`;
 
-const vocabHtml = (v) =>
+const vocabHtml = (v, audio) =>
   v && v.length
     ? `      <section class="vocab-sec">
         <h2>كلمات الدرس</h2>
         <p class="sec-sub">اقرا الكلمة بصوت عالي، وبعدها معناها. النطق مكتوب بالعربي بين علامتين «».</p>
         <div class="vocab-grid">
 ${v
-  .map(
-    (w) => `          <div class="vocab-card">
-            <b class="vc-en" dir="ltr">${w.en}</b>
+  .map((w) => {
+    const src = audio && audio[w.en];
+    return `          <div class="vocab-card">
+            <div class="vc-head">
+              <b class="vc-en" dir="ltr">${w.en}</b>
+              ${
+                src
+                  ? `<button class="vc-play" type="button" data-say="${src}" aria-label="اسمع نطق ${w.en}"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>`
+                  : ''
+              }
+            </div>
             <span class="vc-say">${w.say}</span>
             <span class="vc-ar">${w.ar}</span>
-          </div>`
-  )
+          </div>`;
+  })
   .join('\n')}
         </div>
       </section>`
     : '';
 
-const videoHtml = (v) => {
-  if (v && v.status === 'ready' && v.url) {
+const videoHtml = (found, v) => {
+  if (found && found.kind === 'file') {
     return `      <div class="video-slot ready">
-        <div class="vs-frame"><iframe src="${v.url}" title="فيديو شرح الدرس" allowfullscreen loading="lazy"></iframe></div>
+        <video class="vs-video" controls preload="metadata" playsinline src="${found.src}">
+          متصفحك مش بيدعم تشغيل الفيديو. <a href="${found.src}">حمّل الفيديو</a>
+        </video>
+      </div>`;
+  }
+  if (found && found.kind === 'embed') {
+    return `      <div class="video-slot ready">
+        <div class="vs-frame"><iframe src="${found.src}" title="فيديو شرح الدرس" allowfullscreen loading="lazy"></iframe></div>
       </div>`;
   }
   return `      <div class="video-slot" id="video">
@@ -98,7 +114,7 @@ const videoHtml = (v) => {
       </div>`;
 };
 
-export async function onRequestGet({ env, data, params }) {
+export async function onRequestGet({ env, data, params, request }) {
   const slug = String(params.slug || '');
   const lesson = lessons[slug];
 
@@ -155,6 +171,7 @@ export async function onRequestGet({ env, data, params }) {
 
   // 3) اشتراك نشط → الدرس كامل
   const prog = await progressOf(env, data.user.id, slug);
+  const [video, audio] = await Promise.all([lessonVideo(env, request, lesson), lessonAudio(env, request, lesson)]);
   const exercises = lesson.exercises || [];
   const quizData = JSON.stringify({
     slug,
@@ -196,13 +213,13 @@ export async function onRequestGet({ env, data, params }) {
           }
         </div>
 
-${videoHtml(lesson.video)}
+${videoHtml(video, lesson.video)}
 
         <article class="lesson-body">
 ${(lesson.sections || []).map(sectionHtml).join('\n')}
         </article>
 
-${vocabHtml(lesson.vocab)}
+${vocabHtml(lesson.vocab, audio)}
 
         ${
           exercises.length

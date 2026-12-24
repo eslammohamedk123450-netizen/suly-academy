@@ -365,6 +365,36 @@
     renderQuestion();
   }
 
+  // صوت الكلمات — ملف واحد في المرة، ومن غير أي ملف لو مش موجود
+  var sayAudio = null;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-say]');
+    if (!b) return;
+    var src = b.getAttribute('data-say');
+    if (!src) return;
+    if (sayAudio) {
+      sayAudio.pause();
+      document.querySelectorAll('.vc-play.playing').forEach(function (x) {
+        x.classList.remove('playing');
+      });
+      if (sayAudio.getAttribute('src') === src) {
+        sayAudio = null;
+        return;
+      }
+    }
+    sayAudio = new Audio(src);
+    b.classList.add('playing');
+    sayAudio.addEventListener('ended', function () {
+      b.classList.remove('playing');
+    });
+    sayAudio.addEventListener('error', function () {
+      b.classList.remove('playing');
+    });
+    sayAudio.play().catch(function () {
+      b.classList.remove('playing');
+    });
+  });
+
   var retry = root.querySelector('[data-retry]');
   if (retry) retry.addEventListener('click', reset);
 

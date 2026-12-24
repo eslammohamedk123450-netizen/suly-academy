@@ -1,45 +1,34 @@
-# مِداد أكاديمي — Midad Academy
+# مِداد أكاديمي — الموقع
 
-موقع أكاديمية مِداد (التابعة لـ Suly Technologies) — موقع ثابت مبني بـ Node، مع Cloudflare Pages Functions للحسابات والاشتراكات ولوحة الإدارة.
+موقع ثابت بيتبني بـ Node، من غير أي مكتبات خارجية.
 
-- الموقع الحي: https://midad.academy.suly.cloud
-- المعاينة: https://preview-auth.suly-academy.pages.dev
-
-## شكل المشروع
+## الهيكل
 
 ```
-src/            ← المصدر: بيانات الموقع والصفحات والدروس
-  data.mjs      ← المسارات والمستويات (كل المحتوى)
-  lessons/      ← درس في كل ملف (الشرح + الكلمات + التمارين)
-  pages/        ← قوالب الصفحات
-  layout.html   ← الهيدر/الفوتر المشترك
-build.mjs       ← بيولّد صفحات HTML + functions/_generated.js
-assets/         ← CSS و JS واللوجو والأيقونات (بتتنشر زي ما هي)
-functions/      ← Cloudflare Pages Functions (API + صفحة الدرس المقفولة)
-db/             ← SQL: schema.sql (المستخدمين والاشتراكات) + progress.sql (تقدّم الدروس)
-media/          ← فيديو الدروس وصوت الكلمات (شوف MEDIA.md)
-*.html          ← مولّدة من build.mjs — متعدّلش فيها بالإيد
-functions/_generated.js ← مولّد كذلك
+src/layout.html        ← الهيدر والفوتر والقائمة (مكان واحد لكل الصفحات)
+src/data.mjs           ← المسارات والحصص والمدربين + بيانات الموقع (إيميل، قائمة التنقل، رقم النسخة)
+src/pages/*.html       ← جسم كل صفحة لوحده، من غير هيدر ولا فوتر
+build.mjs              ← بيولّد الصفحات في جذر المشروع
+assets/                ← CSS، JS، الصور، الأيقونات
 ```
 
-## البناء والنشر
+## أوامر
 
-```bash
-node build.mjs                      # يولّد الصفحات + _generated.js
-npx wrangler pages deploy . --project-name suly-academy --branch main
+```
+node build.mjs     # يبني index.html و tracks.html و lessons.html و instructors.html و contact.html
+node serve.mjs     # سيرفر محلي على 8099 (بيحاكي الروابط النضيفة بتاعة Cloudflare Pages)
 ```
 
-- المشروع على Cloudflare Pages باسم `suly-academy`.
-- قاعدة البيانات: D1 باسم `midad-academy`، مربوطة كـ `DB` في بيئتي production و preview.
-- المفتاح `SESSION_SECRET` موجود كـ secret في إعدادات المشروع (مش في الكود).
-- بعد أي تعديل على `db/*.sql`: `npx wrangler d1 execute midad-academy --remote --file=db/<file>.sql`
+## إضافة مسار جديد
 
-## الميديا
+1. افتح `src/data.mjs` وحدّد `visible: true` للمسار، أو ضيف عنصر جديد في `tracks` بنفس الشكل.
+2. `node build.mjs`.
+3. انشر.
 
-الفيديو وصوت الكلمات ملفات منفصلة، والصفحة بتشيّك على وجودها قبل ما تعرض أي مشغّل — التفاصيل في `MEDIA.md`.
+مفيش صفحة محتاجة تعديل: كروت المسارات والحصص والمدربين والفوتر كلهم بيتولّدوا من نفس البيانات.
 
-## الحسابات
+## ملاحظات
 
-- تسجيل/دخول بالإيميل وكلمة السر (PBKDF2-SHA512، ١٠٠ ألف دورة، salt لكل مستخدم، جلسة في كوكي HttpOnly موقّعة).
-- الاشتراك بيتفعّل يدويًا من لوحة الإدارة `/admin` بتاريخ انتهاء.
-- حصص المسار الإنجليزي مقفولة لأي حد مش مشترك؛ باقي الصفحات مفتوحة.
+- الروابط: `/` و `/tracks` و `/lessons` و `/instructors` و `/contact` — كل واحدة صفحة حقيقية.
+- رقم النسخة `site.version` في `src/data.mjs` بيتغيّر مع كل نشر عشان الكاش (بيتضاف لكل ملفات CSS/JS/الأيقونات).
+- الملفات اللي مبتتنشرش: `src/`، `build.mjs`، `serve.mjs`، `README.md`.
