@@ -1,0 +1,140 @@
+// ============================================================
+//  مِداد أكاديمي — كل المحتوى في مكان واحد
+//  عشان تفتح مسار جديد: علّم visible: true في مصفوفة tracks.
+//  مفيش حاجة مكتوبة بالإيد في الصفحات.
+// ============================================================
+
+import { greetingsLesson } from './lessons/a1-1-greetings.mjs';
+
+export const site = {
+  name: 'مِداد أكاديمي',
+  nameEn: 'Midad Academy',
+  parent: 'Suly Technologies',
+  email: 'info@suly.cloud',
+  url: 'https://midad.academy.suly.cloud',
+  // بيتغيّر مع كل نشر عشان الكاش
+  version: '20261224f',
+  // القائمة الرئيسية: الترتيب هنا هو الترتيب في الهيدر والفوتر
+  nav: [
+    { path: '/tracks', label: 'المسارات' },
+    { path: '/lessons', label: 'الحصص' },
+    { path: '/instructors', label: 'المدربين' },
+    { path: '/contact', label: 'تواصل معنا' },
+  ],
+};
+
+// درس لسه بيتجهّز: بيظهر في الترتيب بس من غير محتوى
+const soon = (o) => ({ placeholder: true, minutes: 20, ...o });
+
+// ============================================================
+//  المسارات — visible:false = مخفي تمامًا من الموقع
+//  المسار فيه مستويات، والمستوى فيه مستويات فرعية (A1.1 / A1.2)،
+//  والدروس جوه المستويات الفرعية.
+// ============================================================
+export const tracks = [
+  {
+    id: 'english',
+    visible: true,
+    name: 'اللغة الإنجليزية',
+    short: 'إنجليزي',
+    tagline: 'من الصفر لحد المحادثة',
+    letter: 'E',
+    iconTone: 'b',
+    status: 'قيد التجهيز',
+    bullets: ['قواعد الأساس', 'محادثة يومية', 'تدريب على الاستماع'],
+    levels: [
+      {
+        id: 'a1',
+        code: 'A1',
+        name: 'المستوى المبتدئ',
+        en: 'Beginner',
+        summary: 'أول مستوى في المسار: الأساسيات اللي بيتبني عليها كل حاجة بعد كده — التحيات، التعريف بالنفس، والأزمنة البسيطة.',
+        sublevels: [
+          {
+            id: 'a1-1',
+            code: 'A1.1',
+            name: 'البدايات',
+            summary: 'أول خطوة: تتسلّم، تعرّف بنفسك، وتستخدم am / is / are صح.',
+            lessons: [greetingsLesson],
+          },
+          {
+            id: 'a1-2',
+            code: 'A1.2',
+            name: 'الحياة اليومية',
+            summary: 'الجزء التاني من A1: الأرقام والوقت، والأكل والشرب، والروتين اليومي.',
+            lessons: [],
+          },
+        ],
+      },
+    ],
+    instructors: [
+      { name: 'مدرّس اللغة الإنجليزية', role: 'المسار الإنجليزي', note: 'هيتعلن مع فتح المسار', letter: 'E', tone: 'blue' },
+    ],
+  },
+  {
+    id: 'qaidah',
+    visible: false,
+    name: 'القاعدة النورانية',
+    short: 'نورانية',
+    tagline: 'تأسيس القراءة والقرآن',
+    letter: 'ن',
+    iconTone: 'g',
+    status: 'قيد التجهيز',
+    bullets: ['الحروف والحركات', 'قراءة الكلمات والآيات', 'تصحيح فردي'],
+    courses: [
+      soon({ title: 'الحروف المفردة ومخارجها', slug: 'qaidah-huruf', level: 'مبتدئ', kind: 'درس مسجّل', price: 'قريبًا', thumb: 'b', letter: 'ن' }),
+      soon({ title: 'المدود والتنوين في المصحف', slug: 'qaidah-mudud', level: 'مبتدئ', kind: 'درس مسجّل', price: 'قريبًا', thumb: 'b', letter: 'ن' }),
+    ],
+    instructors: [
+      { name: 'مدرّسة القاعدة النورانية', role: 'مسار النورانية', note: 'هيتعلن مع فتح المسار', letter: 'ن', tone: 'gold' },
+    ],
+  },
+  {
+    id: 'is',
+    visible: false,
+    name: 'نظم المعلومات',
+    short: 'نظم المعلومات',
+    tagline: 'أساسيات النظم وقواعد البيانات',
+    letter: '⌘',
+    iconTone: 'n',
+    status: 'قيد التجهيز',
+    bullets: ['دورة حياة المعلومات', 'تصميم قاعدة بيانات', 'مشروع تطبيقي'],
+    courses: [
+      soon({ title: 'قواعد البيانات والعلاقات', slug: 'is-databases', level: 'مبتدئ', kind: 'درس مسجّل', price: 'قريبًا', thumb: 'c', letter: '⌘' }),
+      soon({ title: 'أمن المعلومات: السرية والسلامة', slug: 'is-security', level: 'متوسط', kind: 'درس مسجّل', price: 'قريبًا', thumb: 'c', letter: '⌘' }),
+    ],
+    instructors: [
+      { name: 'مدرّس نظم المعلومات', role: 'مسار نظم المعلومات', note: 'هيتعلن مع فتح المسار', letter: '⌘', tone: 'navy' },
+    ],
+  },
+];
+
+export const visibleTracks = () => tracks.filter((t) => t.visible);
+
+// كل الدروس في مسار، سواء كان مرتّب بمستويات أو بقائمة مسطّحة
+export const trackLessons = (t) =>
+  t.levels
+    ? t.levels.flatMap((lv) =>
+        lv.sublevels.flatMap((sl) => sl.lessons.map((l) => ({ ...l, track: t, level: lv, sublevel: sl })))
+      )
+    : (t.courses || []).map((c) => ({ ...c, track: t }));
+
+export const visibleCourses = () => visibleTracks().flatMap(trackLessons);
+export const visibleInstructors = () => visibleTracks().flatMap((t) => t.instructors.map((i) => ({ ...i, track: t })));
+
+// فهرس الدروس بالـ slug — بيستخدمه build.mjs عشان يولّد نسخة للـ Functions
+export const lessonIndex = () => {
+  const out = {};
+  for (const t of visibleTracks()) {
+    for (const l of trackLessons(t)) {
+      out[l.slug] = {
+        ...l,
+        track: t.name,
+        trackShort: t.short,
+        levelCode: l.sublevel ? `${l.level.code} · ${l.sublevel.code}` : l.level || '',
+        levelName: l.sublevel ? `${l.sublevel.name} — ${l.sublevel.code}` : '',
+      };
+    }
+  }
+  return out;
+};

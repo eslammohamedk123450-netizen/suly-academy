@@ -1,0 +1,28 @@
+  <section>
+    <div class="wrap">
+      <div class="auth-card">
+        <h1>إنشاء حساب</h1>
+        <p class="auth-sub">حساب واحد بيفتح لك حصص المسار لما الاشتراك يتفعّل.</p>
+
+        <form id="signupForm" novalidate>
+          <label class="field"><span>الاسم</span>
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label class="field"><span>الإيميل</span>
+            <input type="email" name="email" autocomplete="email" dir="ltr" required>
+          </label>
+          <label class="field"><span>الموبايل (اختياري)</span>
+            <input type="tel" name="phone" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx">
+          </label>
+          <label class="field"><span>كلمة السر</span>
+            <input type="password" name="password" autocomplete="new-password" dir="ltr" minlength="8" required>
+            <small class="hint">8 حروف أو أرقام على الأقل.</small>
+          </label>
+          <div class="form-msg" data-msg role="status" aria-live="polite"></div>
+          <button class="btn primary auth-submit" type="submit">إنشاء الحساب</button>
+        </form>
+
+        <p class="auth-alt">عندك حساب؟ <a href="/login">تسجيل الدخول</a></p>
+      </div>
+    </div>
+  </section>

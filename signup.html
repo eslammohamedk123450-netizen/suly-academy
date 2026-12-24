@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنشاء حساب | مِداد أكاديمي</title>
+<meta name="description" content="اعمل حساب في مِداد أكاديمي عشان تفتح حصص المسار.">
+<meta name="theme-color" content="#4D6BFE">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://midad.academy.suly.cloud/signup">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مِداد أكاديمي">
+<meta property="og:title" content="إنشاء حساب | مِداد أكاديمي">
+<meta property="og:description" content="اعمل حساب في مِداد أكاديمي عشان تفتح حصص المسار.">
+<meta property="og:url" content="https://midad.academy.suly.cloud/signup">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://midad.academy.suly.cloud/assets/social-card-light.png?v=20261224f">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="مِداد أكاديمي — Midad Academy">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://midad.academy.suly.cloud/assets/social-card-light.png?v=20261224f">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg?v=20261224f" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-16.png?v=20261224f" sizes="16x16" type="image/png">
+<link rel="icon" href="/assets/favicon-32.png?v=20261224f" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-48.png?v=20261224f" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-180.png?v=20261224f">
+<link rel="manifest" href="/assets/site.webmanifest?v=20261224f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261224f">
+</head>
+<body class="inner">
+
+<a class="sr-only" href="#main">تخطَّ إلى المحتوى</a>
+
+  <header class="site-head">
+    <div class="head-in">
+      <a class="brand" href="/" aria-label="مِداد أكاديمي — الصفحة الرئيسية">
+        <img src="/assets/midad-mark.svg?v=20261224f" width="24" height="42" alt="مِداد أكاديمي">
+        <span class="brand-txt"><b>مِداد أكاديمي</b><small>MIDAD ACADEMY</small></span>
+      </a>
+
+      <nav class="head-nav" aria-label="التنقل الرئيسي">
+      <a href="/tracks">المسارات</a>
+      <a href="/lessons">الحصص</a>
+      <a href="/instructors">المدربين</a>
+      <a href="/contact">تواصل معنا</a>
+      </nav>
+
+      <div class="head-act">
+        <a class="login-link" href="/login">تسجيل الدخول</a>
+        <a class="btn-cta" href="/signup">إنشاء حساب</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileMenu" data-menu-btn>
+          <span class="sr-only">القائمة</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" data-menu>
+      <nav aria-label="التنقل على الموبايل">
+      <a href="/tracks">المسارات</a>
+      <a href="/lessons">الحصص</a>
+      <a href="/instructors">المدربين</a>
+      <a href="/contact">تواصل معنا</a>
+        <div class="mm-actions">
+          <a class="btn soft" href="/login">تسجيل الدخول</a>
+          <a class="btn primary" href="/signup">إنشاء حساب</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+<main id="main">
+  <section>
+    <div class="wrap">
+      <div class="auth-card">
+        <h1>إنشاء حساب</h1>
+        <p class="auth-sub">حساب واحد بيفتح لك حصص المسار لما الاشتراك يتفعّل.</p>
+
+        <form id="signupForm" novalidate>
+          <label class="field"><span>الاسم</span>
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label class="field"><span>الإيميل</span>
+            <input type="email" name="email" autocomplete="email" dir="ltr" required>
+          </label>
+          <label class="field"><span>الموبايل (اختياري)</span>
+            <input type="tel" name="phone" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx">
+          </label>
+          <label class="field"><span>كلمة السر</span>
+            <input type="password" name="password" autocomplete="new-password" dir="ltr" minlength="8" required>
+            <small class="hint">8 حروف أو أرقام على الأقل.</small>
+          </label>
+          <div class="form-msg" data-msg role="status" aria-live="polite"></div>
+          <button class="btn primary auth-submit" type="submit">إنشاء الحساب</button>
+        </form>
+
+        <p class="auth-alt">عندك حساب؟ <a href="/login">تسجيل الدخول</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+  <footer>
+    <div class="wrap">
+      <div class="f-grid">
+        <div class="f-brand">
+          <a class="logo" href="/" aria-label="مِداد أكاديمي">
+            <img class="logo-img" src="/assets/midad-mark.svg?v=20261224f" width="23" height="42" alt="مِداد أكاديمي">
+            <span class="logo-txt"><b>مِداد أكاديمي</b><span>SULY TECHNOLOGIES</span></span>
+          </a>
+          <p>مِداد أكاديمي تابعة لـ <span style="white-space:nowrap">Suly Technologies</span>. الصفحة دي النسخة الأولى، والمحتوى المعروض توضيحي.</p>
+        </div>
+        <div class="f-col">
+          <h5>المسارات</h5>
+          <a href="/tracks">إنجليزي</a>
+        </div>
+        <div class="f-col">
+          <h5>الأكاديمية</h5>
+          <a href="/">عن الأكاديمية</a>
+          <a href="/instructors">المدربين</a>
+          <a href="/contact">إزاي تبدأ</a>
+        </div>
+        <div class="f-col">
+          <h5>المساعدة</h5>
+          <a href="/tracks">المسارات</a>
+          <a href="/lessons">الحصص</a>
+          <a href="/contact">تواصل معنا</a>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>© 2026 مِداد أكاديمي — <span style="white-space:nowrap">Suly Technologies</span>. كل الحقوق محفوظة.</span>
+        <span>مِداد أكاديمي — النسخة الأولى</span>
+      </div>
+    </div>
+  </footer>
+
+<script src="/assets/app.js?v=20261224f" defer></script>
+<script src="/assets/auth.js?v=20261224f" defer></script>
+
+</body>
+</html>

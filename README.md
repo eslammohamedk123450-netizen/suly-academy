@@ -1,19 +1,45 @@
-# أكاديمية سولي — Suly Academy
+# مِداد أكاديمي — Midad Academy
 
-الصفحة الرئيسية لأكاديمية سولي، بهوية **Suly Technologies** (نفس ألوان وخطوط موقع suly.cloud).
+موقع أكاديمية مِداد (التابعة لـ Suly Technologies) — موقع ثابت مبني بـ Node، مع Cloudflare Pages Functions للحسابات والاشتراكات ولوحة الإدارة.
 
-- صفحة واحدة (الرئيسية): هيدر وبحث، هيرو بكارت درس، شرائط تصنيفات، 3 مسارات، 6 كورسات، المدربين، الأرقام، آراء الطلاب، بلوك التسجيل، الفوتر.
-- عربي RTL، ثابت بدون باك-إند، ومتجاوب على 1440 / 1024 / 768 / 390.
+- الموقع الحي: https://midad.academy.suly.cloud
+- المعاينة: https://preview-auth.suly-academy.pages.dev
 
-## التشغيل محليًا
-```bash
-python3 -m http.server 8000
+## شكل المشروع
+
+```
+src/            ← المصدر: بيانات الموقع والصفحات والدروس
+  data.mjs      ← المسارات والمستويات (كل المحتوى)
+  lessons/      ← درس في كل ملف (الشرح + الكلمات + التمارين)
+  pages/        ← قوالب الصفحات
+  layout.html   ← الهيدر/الفوتر المشترك
+build.mjs       ← بيولّد صفحات HTML + functions/_generated.js
+assets/         ← CSS و JS واللوجو والأيقونات (بتتنشر زي ما هي)
+functions/      ← Cloudflare Pages Functions (API + صفحة الدرس المقفولة)
+db/             ← SQL: schema.sql (المستخدمين والاشتراكات) + progress.sql (تقدّم الدروس)
+media/          ← فيديو الدروس وصوت الكلمات (شوف MEDIA.md)
+*.html          ← مولّدة من build.mjs — متعدّلش فيها بالإيد
+functions/_generated.js ← مولّد كذلك
 ```
 
-## الملفات
-- `index.html` — الصفحة
-- `assets/style.css` — التصميم والاستجابة
-- `assets/app.js` — قائمة الموبايل والتفاعلات البسيطة
-- `assets/logo.png` — لوجو الشركة
+## البناء والنشر
 
-الهوية مأخوذة من متغيّرات `suly.cloud/style.css`: `--accent:#4D6BFE`، `--accent-dark:#3B56D9`، `--ink:#1B2334`، حدود `#E3E7F2`، خط Tajawal بأوزان 800/900، ولمسة الدهبي `#F3B32B`.
+```bash
+node build.mjs                      # يولّد الصفحات + _generated.js
+npx wrangler pages deploy . --project-name suly-academy --branch main
+```
+
+- المشروع على Cloudflare Pages باسم `suly-academy`.
+- قاعدة البيانات: D1 باسم `midad-academy`، مربوطة كـ `DB` في بيئتي production و preview.
+- المفتاح `SESSION_SECRET` موجود كـ secret في إعدادات المشروع (مش في الكود).
+- بعد أي تعديل على `db/*.sql`: `npx wrangler d1 execute midad-academy --remote --file=db/<file>.sql`
+
+## الميديا
+
+الفيديو وصوت الكلمات ملفات منفصلة، والصفحة بتشيّك على وجودها قبل ما تعرض أي مشغّل — التفاصيل في `MEDIA.md`.
+
+## الحسابات
+
+- تسجيل/دخول بالإيميل وكلمة السر (PBKDF2-SHA512، ١٠٠ ألف دورة، salt لكل مستخدم، جلسة في كوكي HttpOnly موقّعة).
+- الاشتراك بيتفعّل يدويًا من لوحة الإدارة `/admin` بتاريخ انتهاء.
+- حصص المسار الإنجليزي مقفولة لأي حد مش مشترك؛ باقي الصفحات مفتوحة.
