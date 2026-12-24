@@ -659,13 +659,11 @@
     }
     hero.appendChild(actions);
 
-    // نخفي النتيجة القديمة عشان مفيش تكرار
-    Array.prototype.forEach.call(card.children, function (n) {
-      if (n === hero || n.classList.contains('result-hero')) return;
-      if (n.classList.contains('qe-score') || n.hasAttribute('data-end-msg') || n.classList.contains('qe-actions')) {
-        n.style.display = 'none';
-        n.classList.add('hide-on-result');
-      }
+    // نخفي النتيجة القديمة عشان مفيش تكرار (بندوّر جوه الكارت كله مش أطفاله بس)
+    Array.prototype.forEach.call(card.querySelectorAll('.qe-score, [data-end-msg], .qe-actions'), function (n) {
+      if (hero.contains(n)) return;
+      n.style.display = 'none';
+      n.classList.add('hide-on-result');
     });
 
     if (p.wrong && p.wrong.length) {
