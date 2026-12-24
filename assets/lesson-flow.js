@@ -8,15 +8,26 @@
   if (!cards.length) return;
   var fill = root.querySelector('[data-flow-fill]');
   var nowEl = root.querySelector('[data-flow-now]');
+  var totalEl = root.querySelector('[data-flow-total]');
   var nav = root.querySelector('[data-flow-nav]');
   var nextBtn = root.querySelector('[data-flow-next]');
   var prevBtn = root.querySelector('[data-flow-prev]');
   var idx = 0;
 
+  // جوه خطوة التمرين الشريط بيمشي بعدد الأسئلة مش بعدد الخطوات
+  function paintBar() {
+    var q = window.__midadQuiz;
+    var onQuiz = cards[idx] && cards[idx].classList.contains('flow-quiz') && q && q.total;
+    var now = onQuiz ? Math.min(q.i, q.total) : idx + 1;
+    var total = onQuiz ? q.total : cards.length;
+    if (fill) fill.style.width = Math.round((now / total) * 100) + '%';
+    if (nowEl) nowEl.textContent = now;
+    if (totalEl) totalEl.textContent = total;
+  }
+
   function paint() {
     cards.forEach(function (c, i) { c.classList.toggle('is-on', i === idx); });
-    if (fill) fill.style.width = Math.round(((idx + 1) / cards.length) * 100) + '%';
-    if (nowEl) nowEl.textContent = idx + 1;
+    paintBar();
     var noNext = cards[idx].getAttribute('data-nav') === 'off';
     if (nav) nav.hidden = false;
     if (prevBtn) prevBtn.disabled = idx === 0;
@@ -44,7 +55,6 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx + 1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); go(idx - 1); }
   });
-  var total = root.querySelector('[data-flow-total]');
-  if (total) total.textContent = cards.length;
+  document.addEventListener('quizprogress', paintBar);
   paint();
 })();

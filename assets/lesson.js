@@ -57,7 +57,11 @@
   function updateHud() {
     if (hudDone) hudDone.textContent = answered;
     if (hudScore) hudScore.textContent = score;
-    if (bar) bar.style.width = Math.round((idx / qs.length) * 100) + '%';
+    var qn = Math.min(idx + 1, qs.length);
+    if (bar) bar.style.width = Math.round((qn / qs.length) * 100) + '%';
+    // شريط الدرس فوق بيقرا رقم السؤال من هنا
+    window.__midadQuiz = { i: qn, total: qs.length };
+    document.dispatchEvent(new CustomEvent('quizprogress'));
   }
 
   function feedback(ok, why, correctText) {
@@ -348,6 +352,8 @@
     root.querySelector('[data-end-score]').textContent = score;
     root.querySelector('[data-end-msg]').textContent = msg;
     if (bar) bar.style.width = '100%';
+    window.__midadQuiz = { i: qs.length, total: qs.length };
+    document.dispatchEvent(new CustomEvent('quizprogress'));
     save();
   }
 

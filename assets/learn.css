@@ -324,3 +324,15 @@
 .cont-tx b{font-size:15.5px;font-weight:800}
 .cont-tx span{font-size:13px;color:rgba(255,255,255,.66);font-weight:600}
 .cont-go{flex:0 0 auto;font-size:13.5px;font-weight:800;color:#A9C1E8;white-space:nowrap}
+
+/* ---------- شاشة خلاص الدرس ---------- */
+.fin{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:6px 0 2px}
+.fin .fin-stars{margin-bottom:2px}
+.fin-title{font-size:24px;font-weight:900;margin:2px 0 0;color:#fff}
+.fin-score{font-size:13.5px;color:var(--muted);font-weight:700;margin:0}
+.fin-rewards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 2px}
+.fin-reward{min-width:110px;background:#111A30;border:1px solid var(--card-border);border-radius:7px;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
+.fr-num{font-family:"Inter","Tajawal",sans-serif;font-size:22px;font-weight:900;color:var(--gold-ink);line-height:1.1}
+.fr-lbl{font-size:11.5px;color:var(--muted);font-weight:700}
+.fin-next{margin-top:12px}
+.fin-note{font-size:12.5px;color:var(--dim);margin:0}

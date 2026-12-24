@@ -146,7 +146,8 @@ export async function bump(env, userId, xp, kind = null, ref = null) {
     .run();
   if (kind) {
     await env.DB.prepare(
-      'INSERT OR IGNORE INTO learn_activity (user_id, day, kind, xp, ref) VALUES (?, ?, ?, ?, ?)'
+      `INSERT INTO learn_activity (user_id, day, kind, xp, ref) VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(user_id, day, kind, ref) DO UPDATE SET xp = learn_activity.xp + excluded.xp`
     )
       .bind(userId, day, kind, xp, ref)
       .run()

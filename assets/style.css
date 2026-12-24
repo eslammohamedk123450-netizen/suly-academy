@@ -584,7 +584,7 @@ body.inner .site-head{position:sticky;background:#0B1020;border-bottom:1px solid
 .q-feedback.ok .qf-why{color:#14532D}
 .q-next{justify-self:start;margin-top:4px}
 .quiz-end[hidden]{display:none}
-.qe-card{background:linear-gradient(180deg,var(--tint-4),#151E36);border:1px solid var(--card-border);border-radius:18px;padding:26px;text-align:center}
+.qe-card{background:#151E36;border:1px solid var(--card-border);border-radius:18px;padding:26px;text-align:center}
 .qe-score{font-family:"Inter",sans-serif;font-size:40px;font-weight:800;color:var(--link)}
 .qe-score span{font-size:18px;color:var(--dim)}
 .qe-card p{margin:6px 0 18px;color:var(--muted);font-size:14.5px;line-height:1.8}

@@ -63,6 +63,25 @@
     check:
       '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
   };
+  function countTo(node, to, from) {
+    if (!node) return;
+    var start = typeof from === 'number' ? from : 0;
+    var target = Math.max(0, Math.round(to || 0));
+    if (reduced() || target === start) {
+      node.textContent = target;
+      return;
+    }
+    var t0 = performance.now();
+    var dur = 900;
+    function tick(t) {
+      var k = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - k, 3);
+      node.textContent = Math.round(start + (target - start) * e);
+      if (k < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   function starRow(n, size) {
     var w = el('span', 'stars' + (size ? ' ' + size : ''));
     for (var i = 1; i <= 3; i++) {
@@ -171,7 +190,7 @@
         (stats.todayXp || 0) +
         ' من ' +
         (stats.dailyGoal || 50) +
-        '</b><span class="lhud-lbl">هدف النهاردة</span></span>'
+        '</b><span class="lhud-lbl">' + (pct >= 100 ? 'هدف اليوم ✓' : 'هدف اليوم') + '</span></span>'
     );
     hud.appendChild(streak);
     hud.appendChild(xp);
@@ -618,64 +637,60 @@
     var end = document.getElementById('quizEnd');
     if (!end) return;
     var card = end.querySelector('.qe-card') || end;
-    var hero = card.querySelector('.result-hero');
-    if (!hero) {
-      hero = el('div', 'result-hero');
-      card.insertBefore(hero, card.firstChild);
-    }
-    hero.innerHTML =
-      '<div class="rh-title pop-in">' +
-      (p.stars === 3 ? 'الدرس تمام!' : p.stars === 2 ? 'شغل حلو' : 'خلّصت الدرس') +
-      '</div>';
-    hero.appendChild(starRow(p.stars || 0, 'xl'));
-    hero.appendChild(
-      el('div', 'rh-sub', p.score + ' صح من ' + p.total)
-    );
-    if (p.xp) hero.appendChild(el('div', 'xp-chip', ICO.bolt + ' +' + p.xp + ' نقطة' + (p.first ? ' (أول مرة)' : '')));
-    if (p.streak) hero.appendChild(el('div', 'rh-sub', 'ستريك ' + p.streak + ' يوم'));
 
-    var actions = el('div', 'result-actions');
-    if (p.homeworkId) {
-      var a1 = el('a', 'btn primary', 'واجب الدرس');
-      a1.href = '/homework?id=' + p.homeworkId;
-      actions.appendChild(a1);
+    Array.prototype.forEach.call(card.querySelectorAll('.fin'), function (n) {
+      n.remove();
+    });
+
+    var fin = el('div', 'fin');
+
+    var stars = starRow(p.stars || 0, 'xl');
+    stars.className += ' fin-stars';
+    fin.appendChild(stars);
+    fin.appendChild(el('h2', 'fin-title', 'خلصت الدرس'));
+    fin.appendChild(el('p', 'fin-score', p.score + ' صح من ' + p.total));
+
+    var rewards = el('div', 'fin-rewards');
+    var xpBox = el('div', 'fin-reward');
+    var xpNum = el('b', 'fr-num', '0');
+    xpBox.appendChild(xpNum);
+    xpBox.appendChild(el('span', 'fr-lbl', 'نقطة'));
+    rewards.appendChild(xpBox);
+
+    var streakNum = null;
+    var streakFrom = Math.max(0, (p.streak || 0) - (p.first ? 1 : 0));
+    if (p.streak) {
+      var stBox = el('div', 'fin-reward');
+      streakNum = el('b', 'fr-num', String(streakFrom));
+      stBox.appendChild(streakNum);
+      stBox.appendChild(el('span', 'fr-lbl', 'يوم ورا يوم'));
+      rewards.appendChild(stBox);
     }
-    if (p.reviewDue) {
-      var a2 = el('a', 'btn soft', 'راجع كلماتك (' + p.reviewDue + ')');
-      a2.href = '/review';
-      actions.appendChild(a2);
-    }
+    fin.appendChild(rewards);
+
     if (p.next) {
-      var a3 = el('a', 'btn ghost', 'اللي بعده: ' + esc(p.next.title));
-      a3.href = '/lesson/' + p.next.slug;
-      actions.appendChild(a3);
+      var nx = el('a', 'btn primary fin-next', 'الدرس اللي بعده ←');
+      nx.href = '/lesson/' + encodeURIComponent(p.next.slug);
+      fin.appendChild(nx);
+      fin.appendChild(el('p', 'fin-note', esc(p.next.title)));
     } else {
-      var a4 = el('a', 'btn ghost', 'ارجع لمسارك');
-      a4.href = '/learn';
-      actions.appendChild(a4);
+      var back = el('a', 'btn primary fin-next', 'ارجع لمسارك ←');
+      back.href = '/learn';
+      fin.appendChild(back);
     }
-    var retry = card.querySelector('[data-retry]');
-    if (retry) {
-      var b = el('button', 'btn soft', 'عيد التمرين');
-      b.type = 'button';
-      b.addEventListener('click', function () {
-        retry.click();
-        var h = card.querySelector('.result-hero');
-        if (h) h.remove();
-        var w = card.querySelector('.wrong-list');
-        if (w) w.remove();
-        Array.prototype.forEach.call(card.querySelectorAll('.hide-on-result'), function (n) {
-          n.style.display = '';
-          n.classList.remove('hide-on-result');
-        });
-      });
-      actions.appendChild(b);
-    }
-    hero.appendChild(actions);
 
-    // نخفي النتيجة القديمة عشان مفيش تكرار (بندوّر جوه الكارت كله مش أطفاله بس)
+    card.insertBefore(fin, card.firstChild);
+
+    // الدرس خلص: زرار «رجوع» بتاع الخطوات مش محتاجينه
+    var fnav = document.querySelector('[data-flow-nav]');
+    if (fnav) fnav.hidden = true;
+
+    countTo(xpNum, p.xp || 0);
+    if (streakNum) countTo(streakNum, p.streak, streakFrom);
+
+    // النتيجة القديمة تتشال عشان مفيش تكرار
     Array.prototype.forEach.call(card.querySelectorAll('.qe-score, [data-end-msg], .qe-actions'), function (n) {
-      if (hero.contains(n)) return;
+      if (fin.contains(n)) return;
       n.style.display = 'none';
       n.classList.add('hide-on-result');
     });
@@ -697,8 +712,7 @@
       card.appendChild(wl);
     }
 
-    LEARN.confetti(p.stars === 3 ? 70 : 42);
-    LEARN.xpFloat(p.xp || 0, hero);
+    LEARN.xpFloat(p.xp || 0, fin);
   };
 
   /* ---------- تشغيل ---------- */
