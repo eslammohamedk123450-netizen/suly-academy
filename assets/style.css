@@ -108,7 +108,7 @@ ul{margin:0;padding:0;list-style:none}
 .search input::placeholder{color:var(--dim)}
 .search svg{flex:0 0 auto;color:var(--accent)}
 
-.hdr-act{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.hdr-act{display:flex;align-items:center;gap:14px;flex:0 0 auto;margin-inline-start:auto}
 .link-in{font-size:14.5px;font-weight:700;color:var(--ink-2)}
 .link-in:hover{color:var(--accent)}
 .cta-pill{
@@ -137,6 +137,21 @@ ul{margin:0;padding:0;list-style:none}
 .mobile-menu .mm-actions{display:flex;gap:10px;margin-top:12px}
 .mobile-menu .mm-actions .btn{flex:1}
 
+/* ---------- شرايح المسارات تحت الهيرو ---------- */
+.track-chips{display:flex;align-items:center;gap:9px;margin-top:22px;flex-wrap:wrap}
+.track-chips-lbl{font-size:12.5px;font-weight:800;color:var(--dim)}
+.tchip{
+  display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;
+  background:rgba(255,255,255,.82);border:1px solid rgba(77,107,254,.20);
+  font-size:13px;font-weight:800;color:var(--ink);
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.tchip:hover{border-color:var(--accent);color:var(--accent-dark);background:#fff}
+.tchip i{width:9px;height:9px;border-radius:50%;display:block;flex:0 0 auto}
+.tchip .tc1{background:#4D6BFE}
+.tchip .tc2{background:#F3B32B}
+.tchip .tc3{background:#2FB37A}
+
 /* ---------- الهيرو ---------- */
 .hero{
   position:relative;overflow:hidden;padding:0;
@@ -163,7 +178,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(77,107,254,.18)}
 .eyebrow em{font-style:normal;font-family:"Inter",sans-serif;font-weight:800;color:var(--accent-dark)}
-.hero h1{font-size:47px;line-height:1.22;margin:18px 0 0;letter-spacing:-1.2px;font-weight:900}
+.hero h1{font-size:44px;line-height:1.24;margin:18px 0 0;letter-spacing:-1.1px;font-weight:900}
 .hero h1 span{color:var(--accent)}
 .hero .lede{margin:16px 0 0;font-size:16.5px;color:var(--muted);max-width:44ch;font-weight:500}
 .hero-cta{display:flex;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
@@ -363,6 +378,7 @@ footer{border-top:1px solid var(--card-border);padding:44px 0 26px;background:#f
 
 @media (max-width:880px){
   .nav{display:none}
+  .cta-pill{display:none}
   .menu-btn{display:inline-flex}
   .search{display:none}
   .hdr-in{gap:12px}
