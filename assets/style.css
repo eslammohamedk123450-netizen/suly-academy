@@ -752,6 +752,7 @@ body.dark .btn.ghost{color:#fff;border-color:rgba(255,255,255,.22)}
 body.dark .btn.ghost:hover{background:rgba(255,255,255,.08)}
 body.dark .enrol .note{color:rgba(255,255,255,.55)}
 body.dark .band{background:#101830;border-color:rgba(255,255,255,.08)}
+body.dark .stat{background:var(--navy-card);border-color:rgba(255,255,255,.12)}
 body.dark .band .stat b{color:#fff}
 body.dark .band .stat span{color:rgba(255,255,255,.66)}
 body.dark .note{color:rgba(255,255,255,.55)}
