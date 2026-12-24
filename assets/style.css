@@ -643,3 +643,17 @@ body.inner .site-head{position:sticky;background:#fff;border-bottom:1px solid va
 
 /* كارت لوحة الإدارة: بعرض الصفحة زي الكروت اللي فوقه */
 .auth-card.admin-stats{max-width:none;margin:22px 0 0;width:100%}
+
+/* ===== الهيرو المختار: صورة قريبة ===== */
+.hp .hp-media img{object-position:8% 54%;filter:saturate(.92) contrast(1.02)}
+.hp::after{background:linear-gradient(270deg,#fff 0%,#fff 30%,rgba(255,255,255,.97) 38%,rgba(255,255,255,.86) 46%,rgba(255,255,255,.55) 54%,rgba(255,255,255,.18) 62%,rgba(255,255,255,0) 70%)}
+.hp .hp-media::after{height:64px}
+.hp-in{min-height:620px;padding-top:190px}
+.hp-eyebrow{align-self:flex-start;display:inline-block;background:rgba(255,255,255,.9);border:1px solid rgba(77,107,254,.20);color:var(--ink-2);font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:999px;margin-bottom:20px;backdrop-filter:blur(4px)}
+@media (max-width:900px){
+  .hp::after{background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.12) 42%,rgba(255,255,255,.86) 84%,#fff 96%)}
+  .hp .hp-media{height:340px}
+  .hp .hp-media img{object-position:42% 46%}
+  .hp-in{padding-top:360px;min-height:0}
+  .hp-eyebrow{margin-bottom:14px;font-size:12px}
+}
