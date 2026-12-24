@@ -5,7 +5,7 @@
 //  المحتوى كله في src/data.mjs
 // ============================================================
 import { readFileSync, writeFileSync } from 'node:fs';
-import { site, visibleTracks, visibleCourses, visibleInstructors, trackLessons, lessonIndex } from './src/data.mjs';
+import { site, visibleTracks, visibleCourses, visibleInstructors, trackLessons, lessonIndex, curriculumIndex } from './src/data.mjs';
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const V = site.version;
@@ -300,6 +300,39 @@ ${trackCard(t)}
     title: 'الشروط والأحكام | مِداد أكاديمي',
     ogTitle: 'الشروط والأحكام | مِداد أكاديمي',
     description: 'شروط استخدام مِداد أكاديمي: الحساب، الاشتراك، المحتوى، والاستخدام العادل.',
+    out: 'learn.html',
+    file: 'src/pages/learn.html',
+    path: '/learn',
+    inner: true,
+    noindex: true,
+    script: 'learn.js',
+    title: 'مساري | مِداد أكاديمي',
+    ogTitle: 'مساري | مِداد أكاديمي',
+    description: 'مسارك في مِداد أكاديمي: دروسك بالترتيب، نتيجتك، نقاطك، وستريكك.',
+    tokens: () => ({}),
+  },
+  {
+    out: 'review.html',
+    file: 'src/pages/review.html',
+    path: '/review',
+    inner: true,
+    noindex: true,
+    script: 'learn.js',
+    title: 'المراجعة | مِداد أكاديمي',
+    ogTitle: 'المراجعة | مِداد أكاديمي',
+    description: 'مراجعة كلمات الدروس بالتكرار المتباعد في مِداد أكاديمي.',
+    tokens: () => ({}),
+  },
+  {
+    out: 'homework.html',
+    file: 'src/pages/homework.html',
+    path: '/homework',
+    inner: true,
+    noindex: true,
+    script: 'learn.js',
+    title: 'الواجبات | مِداد أكاديمي',
+    ogTitle: 'الواجبات | مِداد أكاديمي',
+    description: 'واجبات دروس مِداد أكاديمي.',
     tokens: () => ({}),
   },
   {
@@ -347,6 +380,7 @@ export const V = ${JSON.stringify(V)};
 export const header = ${JSON.stringify(header('/lessons'))};
 export const footer = ${JSON.stringify(footer())};
 export const lessons = ${JSON.stringify(lessonsMap, null, 2)};
+export const curriculum = ${JSON.stringify(curriculumIndex(), null, 2)};
 `;
 writeFileSync(new URL('functions/_generated.js', import.meta.url), generated);
 console.log('✓ functions/_generated.js —', Object.keys(lessonsMap).length, 'lessons');

@@ -5,6 +5,9 @@
 // ============================================================
 
 import { greetingsLesson } from './lessons/a1-1-greetings.mjs';
+import { numbersLesson } from './lessons/a1-2-numbers-time.mjs';
+import { foodLesson } from './lessons/a1-2-food-drink.mjs';
+import { routineLesson } from './lessons/a1-2-daily-routine.mjs';
 
 export const site = {
   name: 'مِداد أكاديمي',
@@ -13,10 +16,11 @@ export const site = {
   email: 'info@suly.cloud',
   url: 'https://midad.academy.suly.cloud',
   // بيتغيّر مع كل نشر عشان الكاش
-  version: '20261224f',
+  version: '20261224h',
   // القائمة الرئيسية: الترتيب هنا هو الترتيب في الهيدر والفوتر
   nav: [
     { path: '/tracks', label: 'المسارات' },
+    { path: '/learn', label: 'مساري' },
     { path: '/lessons', label: 'الحصص' },
     { path: '/instructors', label: 'المدربين' },
     { path: '/contact', label: 'تواصل معنا' },
@@ -62,7 +66,7 @@ export const tracks = [
             code: 'A1.2',
             name: 'الحياة اليومية',
             summary: 'الجزء التاني من A1: الأرقام والوقت، والأكل والشرب، والروتين اليومي.',
-            lessons: [],
+            lessons: [numbersLesson, foodLesson, routineLesson],
           },
         ],
       },
@@ -121,6 +125,28 @@ export const trackLessons = (t) =>
 
 export const visibleCourses = () => visibleTracks().flatMap(trackLessons);
 export const visibleInstructors = () => visibleTracks().flatMap((t) => t.instructors.map((i) => ({ ...i, track: t })));
+
+// خريطة المنهج اللي بيستخدمها نظام التعلّم (المسار → المستوى → الجزء → الدروس)
+export const curriculumIndex = () =>
+  visibleTracks().map((t) => ({
+    id: t.id,
+    name: t.name,
+    short: t.short,
+    levels: (t.levels || []).map((lv) => ({
+      id: lv.id,
+      code: lv.code,
+      name: lv.name,
+      sublevels: (lv.sublevels || []).map((sl) => ({
+        id: sl.id,
+        code: sl.code,
+        name: sl.name,
+        summary: sl.summary || '',
+        lessons: (sl.lessons || [])
+          .filter((l) => !l.placeholder)
+          .map((l) => ({ slug: l.slug, title: l.title, minutes: l.minutes || 20 })),
+      })),
+    })),
+  }));
 
 // فهرس الدروس بالـ slug — بيستخدمه build.mjs عشان يولّد نسخة للـ Functions
 export const lessonIndex = () => {

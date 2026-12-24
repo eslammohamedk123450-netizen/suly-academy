@@ -1,6 +1,7 @@
 import { header, footer, lessons, V } from '../_generated.js';
 import { subscriptionOf, progressOf } from '../_lib/util.js';
 import { lessonVideo, lessonAudio } from '../_lib/media.js';
+import { starsFor, nextOf, reviewDueCount } from '../_lib/learn.js';
 
 const page = ({ title, robots, body, solinaCss }) => `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -18,6 +19,7 @@ const page = ({ title, robots, body, solinaCss }) => `<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=${V}">
 ${solinaCss ? `<link rel="stylesheet" href="/solina/solina.css?v=${V}">` : ''}
+<link rel="stylesheet" href="/assets/learn.css?v=${V}">
 </head>
 <body class="inner">
 <a class="sr-only" href="#main">تخطَّ إلى المحتوى</a>
@@ -31,6 +33,7 @@ ${footer}
 <script src="/assets/lesson.js?v=${V}" defer></script>
 ${solinaCss ? `<script src="/solina/solina.js?v=${V}"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){if(window.SolinaVoice)SolinaVoice.autoMount();});</script>` : ''}
+<script src="/assets/learn.js?v=${V}" defer></script>
 </body>
 </html>`;
 
@@ -175,6 +178,20 @@ export async function onRequestGet({ env, data, params, request }) {
   // 3) اشتراك نشط → الدرس كامل
   const prog = await progressOf(env, data.user.id, slug);
   const [video, audio] = await Promise.all([lessonVideo(env, request, lesson), lessonAudio(env, request, lesson)]);
+  let learn = null;
+  let reviewDue = 0;
+  try {
+    learn = await env.DB.prepare(
+      'SELECT status, best_score, best_total, stars, attempts FROM learn_state WHERE user_id = ? AND lesson_slug = ?'
+    )
+      .bind(data.user.id, slug)
+      .first();
+    reviewDue = await reviewDueCount(env, data.user.id);
+  } catch {
+    learn = null;
+  }
+  const stars = learn?.stars ?? (prog?.status === 'completed' ? starsFor(prog.score || 0, prog.total || 0) : 0);
+  const next = nextOf(slug);
   const exercises = lesson.exercises || [];
   const quizData = JSON.stringify({
     slug,
@@ -204,7 +221,11 @@ export async function onRequestGet({ env, data, params, request }) {
               <li>${exercises.length} سؤال تمرين</li>
               <li>اشتراكك شغّال لحد ${String(sub.ends_at).slice(0, 10)}</li>
             </ul>
-            ${prog && prog.status === 'completed' ? `<p class="done-badge">✓ خلّصت الدرس ده${prog.score != null ? ` — ${prog.score}/${prog.total}` : ''}</p>` : ''}
+            ${
+              (learn && learn.status === 'done') || (prog && prog.status === 'completed')
+                ? `<p class="done-badge">✓ خلّصت الدرس ده — ${learn?.best_score ?? prog?.score ?? 0}/${learn?.best_total ?? prog?.total ?? 0} · ${stars} من ٣ نجوم</p>`
+                : ''
+            }
           </div>
           ${
             lesson.goals && lesson.goals.length
@@ -268,6 +289,9 @@ ${vocabHtml(lesson.vocab, audio)}
 
         <div class="lesson-foot">
           <a class="btn ghost" href="/lessons">← رجوع لكل الحصص</a>
+          <a class="btn soft" href="/learn">مسارك</a>
+          ${reviewDue ? `<a class="btn soft" href="/review">راجع كلماتك (${reviewDue})</a>` : ''}
+          ${next ? `<a class="btn primary" href="/lesson/${next.slug}">اللي بعده: ${next.title}</a>` : ''}
         </div>
       </div></section>`;
 

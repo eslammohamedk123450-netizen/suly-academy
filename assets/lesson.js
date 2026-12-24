@@ -27,6 +27,8 @@
   var score = 0;
   var answered = 0;
   var saved = false;
+  var wrong = [];
+  var startedAt = Date.now();
 
   function el(tag, cls, html) {
     var n = document.createElement(tag);
@@ -68,9 +70,24 @@
     return box;
   }
 
+  function plain(s) {
+    var d = document.createElement('div');
+    d.innerHTML = String(s || '');
+    return d.textContent || '';
+  }
+
+  function correctText(q) {
+    if (!q) return '';
+    if (q.a === 'mcq') return (q.options && q.options[q.answer]) || '';
+    if (q.a === 'gap') return Array.isArray(q.answer) ? q.answer[0] : q.answer || '';
+    if (q.a === 'order') return q.answer || '';
+    return '';
+  }
+
   function finishQuestion(ok) {
     answered++;
     if (ok) score++;
+    else wrong.push({ q: plain(qs[idx] && qs[idx].q), correct: plain(correctText(qs[idx])) });
     updateHud();
     var next = el('button', 'btn primary q-next', idx + 1 < qs.length ? 'السؤال اللي بعده' : 'شوف نتيجتك');
     next.type = 'button';
@@ -337,10 +354,34 @@
   function save() {
     if (saved) return;
     saved = true;
-    fetch('/api/progress', {
+    var payload = {
+      slug: data.slug,
+      score: score,
+      total: qs.length,
+      seconds: Math.round((Date.now() - startedAt) / 1000),
+      wrong: wrong,
+    };
+    function legacy() {
+      fetch('/api/progress', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ slug: data.slug, score: score, total: qs.length }),
+      })
+        .then(function (r) {
+          return r.json().catch(function () {
+            return {};
+          });
+        })
+        .then(function (r) {
+          var note = root.querySelector('[data-end-note]');
+          if (note) note.hidden = !(r && r.ok);
+        })
+        .catch(function () {});
+    }
+    fetch('/api/learn/attempt', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ slug: data.slug, score: score, total: qs.length }),
+      body: JSON.stringify(payload),
     })
       .then(function (r) {
         return r.json().catch(function () {
@@ -348,12 +389,28 @@
         });
       })
       .then(function (r) {
+        if (!r || !r.ok) {
+          legacy();
+          return;
+        }
         var note = root.querySelector('[data-end-note]');
-        if (note) {
-          note.hidden = !(r && r.ok);
+        if (note) note.hidden = false;
+        if (window.LEARN && LEARN.lessonDone) {
+          LEARN.lessonDone({
+            score: score,
+            total: qs.length,
+            stars: r.stars,
+            xp: r.xp,
+            first: r.first,
+            streak: r.streak,
+            homeworkId: r.homeworkId,
+            reviewDue: r.reviewDue,
+            next: r.next,
+            wrong: wrong,
+          });
         }
       })
-      .catch(function () {});
+      .catch(legacy);
   }
 
   function reset() {
@@ -361,6 +418,8 @@
     score = 0;
     answered = 0;
     saved = false;
+    wrong = [];
+    startedAt = Date.now();
     end.hidden = true;
     renderQuestion();
   }
