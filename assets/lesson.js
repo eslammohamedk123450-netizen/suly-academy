@@ -30,6 +30,12 @@
   var wrong = [];
   var startedAt = Date.now();
 
+  function ar(n) {
+    return String(n == null ? 0 : n).replace(/\d/g, function (d) {
+      return '٠١٢٣٤٥٦٧٨٩'[Number(d)];
+    });
+  }
+
   function el(tag, cls, html) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -55,8 +61,8 @@
   }
 
   function updateHud() {
-    if (hudDone) hudDone.textContent = answered;
-    if (hudScore) hudScore.textContent = score;
+    if (hudDone) hudDone.textContent = ar(answered);
+    if (hudScore) hudScore.textContent = ar(score);
     var qn = Math.min(idx + 1, qs.length);
     if (bar) bar.style.width = Math.round((qn / qs.length) * 100) + '%';
     // شريط الدرس فوق بيقرا رقم السؤال من هنا
@@ -321,7 +327,7 @@
     var q = qs[idx];
     quiz.innerHTML = '';
     var card = el('div', 'q-card');
-    card.appendChild(el('div', 'q-head', '<span class="q-num">' + q.i + ' من ' + qs.length + '</span><span class="q-type">' + typeLabel(q.a) + '</span>'));
+    card.appendChild(el('div', 'q-head', '<span class="q-num">' + ar(q.i) + ' من ' + ar(qs.length) + '</span><span class="q-type">' + typeLabel(q.a) + '</span>'));
     var hasAr = /[\u0600-\u06FF]/.test(q.q || '');
     var qt = el('h3', 'q-text', q.q);
     if (!hasAr) qt.setAttribute('dir', 'ltr');
@@ -349,7 +355,7 @@
         : pct >= 70
         ? 'كويس جدًا. راجع الأسئلة اللي غلطت فيها وأعد التمرين تاني.'
         : 'محتاج مراجعة سريعة للشرح فوق، وبعدها عيد التمرين — عادي، التكرار هو اللي بيثبّت.';
-    root.querySelector('[data-end-score]').textContent = score;
+    root.querySelector('[data-end-score]').textContent = ar(score);
     root.querySelector('[data-end-msg]').textContent = msg;
     if (bar) bar.style.width = '100%';
     window.__midadQuiz = { i: qs.length, total: qs.length };

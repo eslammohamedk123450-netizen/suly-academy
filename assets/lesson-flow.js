@@ -12,6 +12,12 @@
   var nav = root.querySelector('[data-flow-nav]');
   var nextBtn = root.querySelector('[data-flow-next]');
   var prevBtn = root.querySelector('[data-flow-prev]');
+  function ar(n) {
+    return String(n == null ? 0 : n).replace(/\d/g, function (d) {
+      return '٠١٢٣٤٥٦٧٨٩'[Number(d)];
+    });
+  }
+
   var idx = 0;
 
   // جوه خطوة التمرين الشريط بيمشي بعدد الأسئلة مش بعدد الخطوات
@@ -21,8 +27,8 @@
     var now = onQuiz ? Math.min(q.i, q.total) : idx + 1;
     var total = onQuiz ? q.total : cards.length;
     if (fill) fill.style.width = Math.round((now / total) * 100) + '%';
-    if (nowEl) nowEl.textContent = now;
-    if (totalEl) totalEl.textContent = total;
+    if (nowEl) nowEl.textContent = ar(now);
+    if (totalEl) totalEl.textContent = ar(total);
   }
 
   function paint() {

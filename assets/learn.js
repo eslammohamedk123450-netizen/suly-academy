@@ -63,12 +63,18 @@
     check:
       '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
   };
+  function ar(n) {
+    return String(n == null ? 0 : n).replace(/\d/g, function (d) {
+      return '٠١٢٣٤٥٦٧٨٩'[Number(d)];
+    });
+  }
+
   function countTo(node, to, from) {
     if (!node) return;
     var start = typeof from === 'number' ? from : 0;
     var target = Math.max(0, Math.round(to || 0));
     if (reduced() || target === start) {
-      node.textContent = target;
+      node.textContent = ar(target);
       return;
     }
     var t0 = performance.now();
@@ -76,7 +82,7 @@
     function tick(t) {
       var k = Math.min(1, (t - t0) / dur);
       var e = 1 - Math.pow(1 - k, 3);
-      node.textContent = Math.round(start + (target - start) * e);
+      node.textContent = ar(Math.round(start + (target - start) * e));
       if (k < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
@@ -122,7 +128,7 @@
   LEARN.xpFloat = function (amount, anchor) {
     if (reduced() || !amount) return;
     var r = anchor ? anchor.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0 };
-    var n = el('div', 'xp-float', '+' + amount + ' نقطة');
+    var n = el('div', 'xp-float', '+' + ar(amount) + ' نقطة');
     n.style.left = Math.max(8, r.left + r.width / 2 - 40) + 'px';
     n.style.top = Math.max(8, r.top - 8) + 'px';
     document.body.appendChild(n);
@@ -167,7 +173,7 @@
       'lhud-item streak' + (stats.streak > 0 ? ' hot' : ''),
       '<span class="lhud-ic">' + ICO.flame + '</span><span class="lhud-tx"><b class="lhud-num" data-count="' +
         (stats.streak || 0) +
-        '">0</b><span class="lhud-lbl">' +
+        '">' + ar(0) + '</b><span class="lhud-lbl">' +
         (stats.streak > 0 ? 'يوم ورا يوم' : 'ابدأ ستريكك') +
         '</span></span>'
     );
@@ -176,7 +182,7 @@
       'lhud-item',
       '<span class="lhud-ic">' + ICO.bolt + '</span><span class="lhud-tx"><b class="lhud-num" data-count="' +
         (stats.xp || 0) +
-        '">0</b><span class="lhud-lbl">إجمالي النقاط</span></span>'
+        '">' + ar(0) + '</b><span class="lhud-lbl">إجمالي النقاط</span></span>'
     );
     var pct = Math.min(100, Math.round(((stats.todayXp || 0) / (stats.dailyGoal || 50)) * 100));
     var goal = el(
@@ -185,11 +191,11 @@
       '<span class="goal-ring" style="--p:' +
         pct +
         '"><b>' +
-        pct +
-        '%</b></span><span class="lhud-tx"><b class="lhud-num">' +
-        (stats.todayXp || 0) +
+        ar(pct) +
+        '٪</b></span><span class="lhud-tx"><b class="lhud-num">' +
+        ar(stats.todayXp || 0) +
         ' من ' +
-        (stats.dailyGoal || 50) +
+        ar(stats.dailyGoal || 50) +
         '</b><span class="lhud-lbl">' + (pct >= 100 ? 'هدف اليوم ✓' : 'هدف اليوم') + '</span></span>'
     );
     hud.appendChild(streak);
@@ -203,7 +209,7 @@
       cont.href = '/lesson/' + encodeURIComponent(st.current.slug);
       cont.innerHTML =
         '<span class="cont-tx"><b>كمّل من هنا</b><span>' + esc(st.current.title) +
-        ' · ' + (st.current.minutes || 20) + ' دقيقة · +' + (st.current.xp || 10) + ' نقطة</span></span>' +
+        ' · ' + ar(st.current.minutes || 20) + ' دقيقة · +' + ar(st.current.xp || 10) + ' نقطة</span></span>' +
         '<span class="cont-go">يلا نبدأ ←</span>';
       root.appendChild(cont);
     }
@@ -214,8 +220,8 @@
         'a',
         'doCard' + (st.homeworkDue ? '' : ' zero'),
         '<span class="dc-ic">' + ICO.note + '</span><span class="dc-b"><span class="dc-t">الواجبات</span><span class="dc-s">' +
-          (st.homeworkDue ? 'مستني منك ' + st.homeworkDue + ' واجب' : 'مفيش واجب مستني') +
-          '</span></span><span class="dc-n">' + (st.homeworkDue || 0) + '</span>'
+          (st.homeworkDue ? 'مستني منك ' + ar(st.homeworkDue) + ' واجب' : 'مفيش واجب مستني') +
+          '</span></span><span class="dc-n">' + ar(st.homeworkDue || 0) + '</span>'
       )
     );
     cards.lastChild.href = '/homework';
@@ -224,8 +230,8 @@
         'a',
         'doCard' + (st.reviewDue ? '' : ' zero'),
         '<span class="dc-ic">' + ICO.target + '</span><span class="dc-b"><span class="dc-t">المراجعة</span><span class="dc-s">' +
-          (st.reviewDue ? st.reviewDue + ' كلمة مستحقة النهاردة' : 'مفيش كلمات مستحقة') +
-          '</span></span><span class="dc-n">' + (st.reviewDue || 0) + '</span>'
+          (st.reviewDue ? ar(st.reviewDue) + ' كلمة مستحقة النهاردة' : 'مفيش كلمات مستحقة') +
+          '</span></span><span class="dc-n">' + ar(st.reviewDue || 0) + '</span>'
       )
     );
     cards.lastChild.href = '/review';
@@ -247,8 +253,8 @@
             '</span><h2>' +
             esc(u.name) +
             '</h2><span class="uh-sub">' +
-            (u.total ? u.done + ' من ' + u.total + ' دروس خلصت' : 'بتتجهّز') +
-            '</span></span><span class="unit-pct">' + (u.pct || 0) + '%</span>'
+            (u.total ? ar(u.done) + ' من ' + ar(u.total) + ' دروس خلصت' : 'بتتجهّز') +
+            '</span></span><span class="unit-pct">' + ar(u.pct || 0) + '٪</span>'
         )
       );
 
@@ -266,14 +272,14 @@
         var inner =
           (isCurrent && l.status !== 'done' ? '<span class="here-tag">أنت هنا</span>' : '') +
           '<span class="pnode-btn">' +
-          (l.status === 'done' ? ICO.check : isLocked ? ICO.lock : String(i + 1)) +
+          (l.status === 'done' ? ICO.check : isLocked ? ICO.lock : ar(i + 1)) +
           '</span>' +
           '<span class="pnode-t">' + esc(l.title) + '</span>';
         inner += l.status === 'done'
-          ? '<span class="pnode-m">' + (l.best ? l.best + '/' + l.bestTotal : 'خلصت') + ' · +' + (l.xp || 10) + ' نقطة</span>'
+          ? '<span class="pnode-m">' + (l.best ? ar(l.best) + '/' + ar(l.bestTotal) : 'خلصت') + ' · +' + ar(l.xp || 10) + ' نقطة</span>'
           : isLocked
             ? '<span class="pnode-m">يتفتح بعد اللي قبله</span>'
-            : '<span class="pnode-m">' + (l.minutes || 20) + ' دقيقة · +' + (l.xp || 10) + ' نقطة</span>';
+            : '<span class="pnode-m">' + ar(l.minutes || 20) + ' دقيقة · +' + ar(l.xp || 10) + ' نقطة</span>';
         node.innerHTML = inner;
         if (l.status === 'done') node.appendChild(starRow(l.stars || 0));
         row.appendChild(node);
@@ -289,13 +295,13 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-count]'), function (node) {
       var target = parseInt(node.getAttribute('data-count'), 10) || 0;
       if (reduced() || target === 0) {
-        node.textContent = target;
+        node.textContent = ar(target);
         return;
       }
       var start = performance.now();
       (function tick(t) {
         var k = Math.min(1, (t - start) / 700);
-        node.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+        node.textContent = ar(Math.round(target * (1 - Math.pow(1 - k, 3))));
         if (k < 1) requestAnimationFrame(tick);
       })(performance.now());
     });
@@ -361,7 +367,7 @@
         lessonEl.textContent = c.lessonTitle || '';
         locked = false;
         if (fill) fill.style.width = Math.round((i / cards.length) * 100) + '%';
-        if (count) count.textContent = i + 1 + ' من ' + cards.length;
+        if (count) count.textContent = ar(i + 1) + ' من ' + ar(cards.length);
       }
       function flip() {
         flash.classList.add('flipped');
@@ -398,9 +404,9 @@
           root.innerHTML =
             '<div class="result-hero" style="padding:44px 20px">' +
             '<div class="rh-title pop-in">خلصت المراجعة 🎉</div>' +
-            '<div class="rh-sub">' + ok + ' كلمة عرفتها من ' + results.length + '</div>' +
-            '<div class="xp-chip">⚡ +' + (r.xp || 0) + ' نقطة</div>' +
-            (r.streak ? '<div class="rh-sub">🔥 ستريك ' + r.streak + ' يوم</div>' : '') +
+            '<div class="rh-sub">' + ar(ok) + ' كلمة عرفتها من ' + ar(results.length) + '</div>' +
+            '<div class="xp-chip">⚡ +' + ar(r.xp || 0) + ' نقطة</div>' +
+            (r.streak ? '<div class="rh-sub">🔥 ستريك ' + ar(r.streak) + ' يوم</div>' : '') +
             '<div class="result-actions"><a class="btn primary" href="/learn">ارجع لمسارك</a>' +
             '<a class="btn ghost" href="/review">مراجعة تاني</a></div></div>';
           LEARN.confetti(52);
@@ -453,7 +459,7 @@
           a.innerHTML =
             '<span class="hi-ic">' + (h.status === 'done' ? ICO.check : ICO.note) + '</span>' +
             '<span class="hi-b"><b class="hi-t">' + esc(h.title) + '</b>' +
-            '<span class="hi-s">' + (h.status === 'done' ? 'خلّصته — ' + h.score + '/' + h.total : h.total + ' مهام') + '</span></span>' +
+            '<span class="hi-s">' + (h.status === 'done' ? 'خلّصته — ' + ar(h.score) + '/' + ar(h.total) : ar(h.total) + ' مهام') + '</span></span>' +
             '<span class="hi-r">' + (h.status === 'done' ? '' : dueChip(h.due_on)) + '</span>';
           list.appendChild(a);
         });
@@ -472,7 +478,7 @@
       if (hw.status === 'done') {
         root.innerHTML =
           '<div class="result-hero" style="padding:40px 20px"><div class="rh-title">الواجب ده خلص ✅</div>' +
-          '<div class="rh-sub">نتيجتك ' + hw.score + ' من ' + hw.total + '</div>' +
+          '<div class="rh-sub">نتيجتك ' + ar(hw.score) + ' من ' + ar(hw.total) + '</div>' +
           '<div class="result-actions"><a class="btn primary" href="/homework">كل الواجبات</a>' +
           '<a class="btn ghost" href="/learn">مساري</a></div></div>';
         return;
@@ -490,7 +496,7 @@
 
       function step() {
         if (fill) fill.style.width = Math.round((i / items.length) * 100) + '%';
-        if (count) count.textContent = i + 1 + ' من ' + items.length;
+        if (count) count.textContent = ar(i + 1) + ' من ' + ar(items.length);
       }
       function feedback(ok, model) {
         return el(
@@ -617,8 +623,8 @@
           stage.innerHTML =
             '<div class="result-hero" style="padding:34px 18px">' +
             '<div class="rh-title pop-in">' + (ok === items.length ? 'الواجب كامل 🎉' : 'الواجب خلص ✅') + '</div>' +
-            '<div class="rh-sub">' + ok + ' صح من ' + items.length + '</div>' +
-            '<div class="xp-chip">⚡ +' + (r.xp || 0) + ' نقطة</div>' +
+            '<div class="rh-sub">' + ar(ok) + ' صح من ' + ar(items.length) + '</div>' +
+            '<div class="xp-chip">⚡ +' + ar(r.xp || 0) + ' نقطة</div>' +
             '<div class="result-actions"><a class="btn primary" href="/learn">ارجع لمسارك</a>' +
             '<a class="btn ghost" href="/homework">كل الواجبات</a></div></div>';
           if (fill) fill.style.width = '100%';
@@ -648,7 +654,7 @@
     stars.className += ' fin-stars';
     fin.appendChild(stars);
     fin.appendChild(el('h2', 'fin-title', 'خلصت الدرس'));
-    fin.appendChild(el('p', 'fin-score', p.score + ' صح من ' + p.total));
+    fin.appendChild(el('p', 'fin-score', ar(p.score) + ' صح من ' + ar(p.total)));
 
     var rewards = el('div', 'fin-rewards');
     var xpBox = el('div', 'fin-reward');
@@ -661,7 +667,7 @@
     var streakFrom = Math.max(0, (p.streak || 0) - (p.first ? 1 : 0));
     if (p.streak) {
       var stBox = el('div', 'fin-reward');
-      streakNum = el('b', 'fr-num', String(streakFrom));
+      streakNum = el('b', 'fr-num', ar(streakFrom));
       stBox.appendChild(streakNum);
       stBox.appendChild(el('span', 'fr-lbl', 'يوم ورا يوم'));
       rewards.appendChild(stBox);
@@ -697,13 +703,13 @@
 
     if (p.wrong && p.wrong.length) {
       var wl = el('div', 'wrong-list');
-      wl.appendChild(el('h4', '', 'اللي محتاج مراجعة (' + p.wrong.length + ')'));
+      wl.appendChild(el('h4', '', 'اللي محتاج مراجعة (' + ar(p.wrong.length) + ')'));
       p.wrong.slice(0, 6).forEach(function (w, i) {
         wl.appendChild(
           el(
             'div',
             'wrong-item',
-            '<span class="wi-n">' + (i + 1) + '</span><span' +
+            '<span class="wi-n">' + ar(i + 1) + '</span><span' +
               (/[\u0600-\u06FF]/.test(w.q || '') ? '' : ' dir="ltr" style="text-align:left"') + '>' +
               esc(w.q || '') + (w.correct ? ' — <b dir="ltr">' + esc(w.correct) + '</b>' : '') + '</span>'
           )

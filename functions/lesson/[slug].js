@@ -96,6 +96,8 @@ ${v
       </section>`
     : '';
 
+const ar = (n) => String(n == null ? 0 : n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+
 const videoHtml = (found, v) => {
   if (found && found.kind === 'file') {
     return `      <div class="video-slot ready">
@@ -211,9 +213,9 @@ export async function onRequestGet({ env, data, params, request }) {
               ? `<ul class="flow-goals">${lesson.goals.map((g) => `<li>${g}</li>`).join('')}</ul>`
               : ''
           }
-          <p class="flow-meta">${lesson.minutes || 20} دقيقة · ${(lesson.sections || []).length} أجزاء · ${
+          <p class="flow-meta">${ar(lesson.minutes || 20)} دقيقة · ${ar((lesson.sections || []).length)} أجزاء · ${
             (lesson.vocab || []).length
-          } كلمة · ${exercises.length} تمرين</p>
+          } كلمة · ${ar(exercises.length)} تمرين</p>
         </article>`);
 
   if (video && (video.kind === 'file' || video.kind === 'embed')) {
@@ -279,17 +281,17 @@ ${lesson.vocab
             <div class="practice-head">
               <div>
                 <h2>تمرين الدرس</h2>
-                <p class="sec-sub">${exercises.length} سؤال — واحد ورا التاني. كل سؤال بيقولك صح ليه وغلط ليه.</p>
+                <p class="sec-sub">${ar(exercises.length)} سؤال — واحد ورا التاني. كل سؤال بيقولك صح ليه وغلط ليه.</p>
               </div>
               <div class="quiz-hud" aria-live="polite">
-                <span class="hud-item"><b data-hud-done>0</b><small>من ${exercises.length}</small></span>
+                <span class="hud-item"><b data-hud-done>0</b><small>من ${ar(exercises.length)}</small></span>
                 <span class="hud-item"><b data-hud-score>0</b><small>صح</small></span>
               </div>
             </div>
             <div class="quiz" id="quiz"></div>
             <div class="quiz-end" id="quizEnd" hidden>
               <div class="qe-card">
-                <div class="qe-score"><b data-end-score>0</b><span>/ ${exercises.length}</span></div>
+                <div class="qe-score"><b data-end-score>٠</b><span>/ ${ar(exercises.length)}</span></div>
                 <p data-end-msg></p>
                 <div class="qe-actions">
                   <button class="btn primary" type="button" data-retry>عيد التمرين</button>
